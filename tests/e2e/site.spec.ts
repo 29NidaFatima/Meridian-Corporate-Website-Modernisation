@@ -49,9 +49,12 @@ for (const path of routes) {
       await page.keyboard.press("Enter");
     }
     for (const image of await page.locator("img").all()) {
-      await image.evaluate((el) =>
-        el.scrollIntoView({ block: "center", inline: "center" }),
-      );
+      await image.evaluate((el) => {
+        const element = el as HTMLImageElement;
+        // WebKit can defer below-fold lazy images during scripted scrolling.
+        element.loading = "eager";
+        element.scrollIntoView({ block: "center", inline: "center" });
+      });
       await expect
         .poll(() =>
           image.evaluate((el) => (el as HTMLImageElement).naturalWidth),
