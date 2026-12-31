@@ -78,18 +78,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h2>Quick Link</h2>
               {pages.map((p) => (
-                <a
-                  key={p.href}
-                  className="block py-1 hover:underline"
-                  href={p.href}
-                >
+                <a key={p.href} className="block py-1" href={p.href}>
                   {p.label.replace(
                     "&",
                     p.href === "/product-and-services/" ? "And" : "and",
                   )}
                 </a>
               ))}
-              <a className="block py-2 hover:underline" href="#contact">
+              <a className="block py-2" href="#contact">
                 Contact Us
               </a>
             </div>
