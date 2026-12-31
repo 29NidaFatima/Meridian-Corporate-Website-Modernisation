@@ -24,4 +24,4 @@ npm run preview
 
 Playwright launches its own static server. Leave port 4173 free until the preview step, then open http://127.0.0.1:4173. Rebuild after edits. The distributable directory is `out/`. Never upload the entire project.
 
-See [architecture](docs/architecture.md), [design](docs/design-guidelines.md), [decisions](docs/decisions.md), [test cases](docs/test-cases.md), [results](docs/test-report.md) and [deployment](docs/deployment.md).
+See [architecture](docs/architecture.md), [design](docs/design-guidelines.md), [image and carousel improvements](docs/image-performance.md), [decisions](docs/decisions.md), [test cases](docs/test-cases.md), [results](docs/test-report.md) and [deployment](docs/deployment.md).

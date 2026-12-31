@@ -1,0 +1,40 @@
+{
+  "375": {
+    "/": 257,
+    "/product-list/": 73,
+    "/references/": 128,
+    "/logistics-and-warehouse/": 153,
+    "/bulk-chemical/": 78,
+    "/speciality-chemical/": 44,
+    "/product-and-services/": 74,
+    "/cleaning-and-disinfection-services/": 116
+  },
+  "1440": {
+    "/": 287,
+    "/product-list/": 129,
+    "/references/": 245,
+    "/logistics-and-warehouse/": 245,
+    "/bulk-chemical/": 198,
+    "/speciality-chemical/": 71,
+    "/product-and-services/": 133,
+    "/cleaning-and-disinfection-services/": 172
+  },
+  "/": {
+    "scores": [0.96, 1, 1, 0.63],
+    "lcp": "2.8 s",
+    "cls": "0",
+    "kb": 423
+  },
+  "/product-list/": {
+    "scores": [0.97, 1, 1, 0.63],
+    "lcp": "2.5 s",
+    "cls": "0",
+    "kb": 265
+  },
+  "/references/": {
+    "scores": [0.97, 1, 1, 0.63],
+    "lcp": "2.7 s",
+    "cls": "0",
+    "kb": 312
+  }
+}

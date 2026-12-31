@@ -22,3 +22,20 @@ TC-01–07, TC-10, TC-13 and TC-14 passed for the exercised review journeys and 
 | [Product list](evidence/products-lighthouse.json) |          97 |           100 |            100 |  63 | 2.5 s |   0 |
 
 Review noindex limits SEO. Home LCP exceeded 2.5 seconds. No field INP measurement. Automated scans cannot certify accessibility. Current captures: [home](evidence/home1440.webp), [mobile](evidence/home375.webp), [tablet landscape](evidence/home1024.webp), [list](evidence/product-list1440.webp), [specialities](evidence/speciality-chemical1440.webp), [references](evidence/references1440.webp) and [logistics](evidence/logistics-and-warehouse1440.webp).
+
+## Image quality, performance and carousel follow-up — 31 December 2026
+
+Branch `feat/image-quality-carousel` (from `feat/phase-one` at `6cd7efe`) adds AI-enhanced responsive images, official high-resolution client marks where verified, the continuous accessible client carousel and the reference Product List flask icons. Full method, sources, decisions and captures are in [image-performance.md](image-performance.md).
+
+- `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test` (4 files, 5 tests) and `npm run build` passed locally.
+- Playwright passed 16/16 in Chromium and 16/16 in WebKit locally, including automatic carousel motion, hover/focus pause, Pause/Play, reduced-motion fallback, manual controls, responsive AVIF/WebP sources, lazy loading, SVG marks and flask icons. Local macOS Firefox still hits the pre-existing profile-folder startup issue; GitHub Actions is the three-engine check.
+- Image transfer fell 43–70% on seven of eight routes and 2–36% on References; Lighthouse mobile performance moved 96→98 (home), 97→98 (Product List) and 97→96 (References, within run noise), with 100 accessibility, 100 best practices, 63 SEO and CLS 0 throughout.
+- GitHub Actions result for this branch: pending at the time of writing; this line will be updated after the push.
+
+| Page         | Before: Perf / LCP / bytes | After: Perf / LCP / bytes | Image bytes 375px before → after |
+| ------------ | -------------------------- | ------------------------- | -------------------------------- |
+| Home         | 96 / 2.8 s / 423 KB        | 98 / 2.5 s / 270 KB       | 257 → 130 KB                     |
+| Product List | 97 / 2.5 s / 265 KB        | 98 / 2.4 s / 222 KB       | 73 → 31 KB                       |
+| References   | 97 / 2.7 s / 312 KB        | 96 / 2.8 s / 307 KB       | 128 → 125 KB                     |
+
+Evidence: [before](evidence/image-quality-before.json), [after](evidence/image-quality-after.json). Review-only `noindex` still limits SEO; official mark permissions and six retained logos remain open approvals.
