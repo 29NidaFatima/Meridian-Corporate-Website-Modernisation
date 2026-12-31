@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Gallery from "@/components/Gallery";
 import { Row } from "@/components/Media";
+import ResponsiveImage, { type ImageName } from "@/components/ResponsiveImage";
 import company from "@/data/company.json";
 const photos = [
   {
@@ -31,6 +31,7 @@ export default function Logistics() {
     <>
       <Gallery
         wide
+        priority
         label="Logistics and warehouse"
         slides={[
           { image: "lg-2", alt: "Warehouse storage racks" },
@@ -44,12 +45,13 @@ export default function Logistics() {
             key={src}
             reverse={i === 1}
             media={
-              <Image
-                src={`/images/${src}.webp`}
-                className="mx-auto rounded-xl shadow-sm"
+              <ResponsiveImage
+                name={src as ImageName}
                 width={width}
                 height={height}
+                sizes="(min-width: 768px) 448px, 93vw"
                 alt={alt}
+                className="mx-auto rounded-xl shadow-sm"
               />
             }
           >

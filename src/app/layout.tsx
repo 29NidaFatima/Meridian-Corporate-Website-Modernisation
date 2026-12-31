@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
+import ResponsiveImage from "@/components/ResponsiveImage";
 import BackToTop from "@/components/BackToTop";
 import { pages } from "@/data/navigation";
 import "./globals.css";
@@ -12,15 +12,16 @@ export const metadata: Metadata = {
   title: { default: name, template: `%s | ${name}` },
   robots: { index: false, follow: false },
 };
-function Logo() {
+function Logo({ priority = false }: { priority?: boolean }) {
   return (
-    <Image
-      src="/images/apex.webp"
+    <ResponsiveImage
+      name="apex"
       width={450}
       height={300}
+      sizes="128px"
       alt={name}
+      priority={priority}
       className="w-24 sm:w-32"
-      priority
     />
   );
 }
@@ -51,7 +52,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="wrap flex items-center justify-between gap-2 py-1 font-semibold lg:text-sm xl:text-base">
             <Link href="/" className="flex items-center gap-3 text-navy">
-              <Logo />
+              <Logo priority />
               <span className="text-sm sm:text-lg">
                 {name}
                 <span className="block text-xs text-brand sm:text-sm">

@@ -1,14 +1,14 @@
-import Image from "next/image";
+import ResponsiveImage, { type ImageName } from "./ResponsiveImage";
 export function Banner({ image, alt }: { image: string; alt: string }) {
   return (
     <picture className="relative block aspect-[24/7]">
-      <source media="(max-width: 640px)" srcSet={`/images/${image}-800.webp`} />
-      <Image
-        src={`/images/${image}.webp`}
+      <ResponsiveImage
+        name={image as ImageName}
         alt={alt}
         fill
-        loading="eager"
-        fetchPriority="high"
+        priority
+        sizes="100vw"
+        pictureClassName="contents"
         className="object-cover"
       />
     </picture>

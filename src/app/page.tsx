@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Gallery from "@/components/Gallery";
 import { Row } from "@/components/Media";
+import ResponsiveImage, { type ImageName } from "@/components/ResponsiveImage";
 import { ClientStrip } from "@/components/Clients";
 import company from "@/data/company.json";
 import principles from "@/data/principles.json";
@@ -17,21 +17,15 @@ export default function Home() {
           Setting a new standard for
           <strong>Chemical Sales &amp; Distribution</strong>
         </p>
-        <picture>
-          <source
-            media="(max-width: 640px)"
-            srcSet="/images/slider1a-800.webp"
-          />
-          <Image
-            src="/images/slider1a.webp"
-            alt="Chemical tanker, processing plant and laboratory glassware"
-            width={1920}
-            height={699}
-            loading="eager"
-            fetchPriority="high"
-            className="w-full"
-          />
-        </picture>
+        <ResponsiveImage
+          name="slider1a"
+          alt="Chemical tanker, processing plant and laboratory glassware"
+          width={1920}
+          height={699}
+          priority
+          sizes="100vw"
+          className="w-full"
+        />
       </div>
       <div className="wrap">
         <Row
@@ -71,10 +65,11 @@ export default function Home() {
             reverse={i % 2 === 0}
             media={
               <div className="relative mx-auto aspect-[1.55] max-w-xs">
-                <Image
-                  src={`/images/${image}.webp`}
+                <ResponsiveImage
+                  name={image as ImageName}
                   alt=""
                   fill
+                  sizes="(min-width: 768px) 320px, 80vw"
                   className="rounded-xl object-contain"
                 />
               </div>
