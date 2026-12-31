@@ -29,7 +29,7 @@ export default function ProductList() {
               {items.map((item, i) => (
                 <li
                   key={`${i}-${item}`}
-                  className="break-inside-avoid border-b border-slate-100 py-2 text-sm"
+                  className="product-item break-inside-avoid border-b border-slate-100 py-2 text-sm"
                 >
                   {item}
                 </li>
