@@ -39,7 +39,7 @@ Sources retrieved 31 December 2026. Every replacement was visually checked again
 
 ## Automatic client carousel
 
-`src/components/Scroller.tsx` keeps the original Previous/Next controls and native horizontal scrolling, renders a second `aria-hidden` copy of the eight marks for a seamless loop, and advances the viewport with a lightweight `requestAnimationFrame` loop (about 40px/s). It pauses on pointer hover, while the strip itself has keyboard focus, when the user presses the explicit Pause/Play control, when scrolled out of view (IntersectionObserver), and whenever `prefers-reduced-motion: reduce` is active. With reduced motion the animation never starts, the Pause control is disabled with an explanatory label, and manual controls still work without smooth scrolling. The accessible list exposes exactly eight marks; duplicated marks are hidden from assistive technology. No carousel library was added.
+`src/components/Scroller.tsx` renders native horizontal scrolling with a second `aria-hidden` copy of the eight marks for a seamless loop, and advances the viewport with a lightweight `requestAnimationFrame` loop (about 40px/s). Visible arrow buttons and the visible Pause/Play bar are omitted for a cleaner presentation. It pauses on pointer hover, while the strip or control has keyboard focus, via a focus-revealed (`sr-only focus:not-sr-only`) Pause/Play button, when scrolled out of view (IntersectionObserver), and whenever `prefers-reduced-motion: reduce` is active. With reduced motion the animation never starts and the Pause control is disabled with an explanatory label. The accessible list exposes exactly eight marks; duplicated marks are hidden from assistive technology. No carousel library was added.
 
 ## Product List flask icons
 
