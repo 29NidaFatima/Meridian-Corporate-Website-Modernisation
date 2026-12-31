@@ -18,10 +18,10 @@ function Logo({ priority = false }: { priority?: boolean }) {
       name="apex"
       width={450}
       height={300}
-      sizes="128px"
+      sizes={priority ? "(min-width: 640px) 160px, 112px" : "128px"}
       alt={name}
       priority={priority}
-      className="w-24 sm:w-32"
+      className={priority ? "w-28 sm:w-40" : "w-24 sm:w-32"}
     />
   );
 }

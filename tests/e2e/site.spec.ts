@@ -31,7 +31,7 @@ for (const path of routes) {
     await expect(
       page.locator("button, a").filter({ hasText: /quote|enquire/i }),
     ).toHaveCount(0);
-    expect(content.replace("Seham Yousaf Munshi", "")).not.toMatch(
+    expect(content).not.toMatch(
       /seham|munshi|pending approval|await confirmation/i,
     );
     expect(await page.title()).toContain("Apex Meridian Co. Ltd");
@@ -178,6 +178,7 @@ test("review content, logo strip and references", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("main dt")).toHaveCount(4);
   await expect(page.locator("main")).toContainText("Gaznafer Ali Khan");
+  await expect(page.locator("main")).toContainText("Sahal Gaznafer Khan");
   await expect(page.locator("main")).toContainText("specialized warehouses");
   const strip = page.getByRole("list", { name: "Our clients" });
   await expect(strip.locator("img")).toHaveCount(8);
