@@ -1,16 +1,17 @@
 # Apex Meridian
 
-Eight static pages rebranded for private review. The [inventory](docs/content-inventory.md) maps the reference to the build. See [client approvals](docs/client-approvals.md) before publishing. Keep this repository private: inherited claims, names, numbers and imagery remain provisional. No environment variables are required for the default review build. Optional public contact-email configuration is documented in [email configuration](docs/email-configuration.md).
+Static corporate website built with Next.js (`output: "export"`). Keep this repository private while content, contact details, and imagery are finalized.
 
-Use Node 22 LTS (CI) and npm. Local validation used Node 20.20.2 and npm 10.8.2.
+No environment variables are required for the default build. To activate a public clickable `mailto:` link in the header and footer, copy `.env.example` to `.env.local` and set `CONTACT_EMAIL` to an approved address before running `npm run build`.
+
+Use Node 22 LTS (CI) and npm.
 
 ```sh
 npm ci
-npx playwright install chromium firefox webkit
 npm run dev
 ```
 
-Open http://localhost:3000. Stop dev before validating:
+Open http://localhost:3000. Before pushing changes, run:
 
 ```sh
 npm run format:check
@@ -18,10 +19,13 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
-npm run test:e2e
-npm run preview
 ```
 
-Playwright launches its own static server. Leave port 4173 free until the preview step, then open http://127.0.0.1:4173. Rebuild after edits. The distributable directory is `out/`. Never upload the entire project.
+For browser end-to-end verification (also available manually in GitHub Actions via `workflow_dispatch`):
 
-See [architecture](docs/architecture.md), [design](docs/design-guidelines.md), [image and carousel improvements](docs/image-performance.md), [decisions](docs/decisions.md), [test cases](docs/test-cases.md), [results](docs/test-report.md) and [deployment](docs/deployment.md).
+```sh
+npx playwright install chromium firefox webkit
+npm run test:e2e
+```
+
+The static deployable output is generated in `out/`. Do not upload the full repository to static hosting.
