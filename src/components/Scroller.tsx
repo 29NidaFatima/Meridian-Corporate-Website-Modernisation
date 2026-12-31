@@ -1,44 +1,145 @@
 "use client";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef } from "react";
-export default function Scroller({ children }: { children: React.ReactNode }) {
-  const list = useRef<HTMLUListElement>(null);
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
+export default function Scroller({ children }: { children: ReactNode }) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const holdUntil = useRef(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [inView, setInView] = useState(true);
+  const active =
+    !userPaused && !hovered && !focused && !reducedMotion && inView;
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const row = viewport.current;
+    if (!row || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!active) return;
+    let frame = 0;
+    let previous = performance.now();
+    const tick = (now: number) => {
+      const row = viewport.current;
+      const elapsed = Math.min(now - previous, 64);
+      previous = now;
+      if (row && now >= holdUntil.current) {
+        const half = row.scrollWidth / 2;
+        if (half > row.clientWidth) {
+          let next = row.scrollLeft + elapsed * 0.04;
+          if (next >= half) next -= half;
+          row.scrollLeft = next;
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active]);
+
   function move(direction: number) {
-    const row = list.current;
+    const row = viewport.current;
     if (!row) return;
-    const end = row.scrollWidth - row.clientWidth;
-    const next = row.scrollLeft + direction * row.clientWidth;
-    row.scrollLeft =
-      direction > 0 && row.scrollLeft >= end - 1
-        ? 0
-        : direction < 0 && row.scrollLeft <= 1
-          ? end
-          : next;
+    const half = row.scrollWidth / 2;
+    if (!half) return;
+    const step = Math.max(row.clientWidth * 0.8, 160);
+    const base = row.scrollLeft % half;
+    if (Math.abs(base - row.scrollLeft) > 0.5) row.scrollLeft = base;
+    let target = base + direction * step;
+    if (target >= half) target = 0;
+    if (target < 0) target = Math.max(0, half - step);
+    holdUntil.current = performance.now() + (reducedMotion ? 0 : 450);
+    row.scrollTo({
+      left: target,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
   }
+
+  function handlePointer(event: PointerEvent<HTMLDivElement>) {
+    setHovered(event.type === "pointerenter");
+  }
+
+  const label = reducedMotion
+    ? "Automatic carousel paused for reduced motion"
+    : userPaused
+      ? "Play client carousel"
+      : "Pause client carousel";
+
   return (
-    <div className="flex items-center gap-1">
-      <button
-        aria-label="Previous clients"
-        className="rounded-full bg-navy p-2 text-white hover:bg-brand"
-        onClick={() => move(-1)}
-      >
-        <ChevronLeft />
-      </button>
-      <ul
-        ref={list}
-        tabIndex={0}
-        aria-label="Our clients"
-        className="flex flex-1 snap-x snap-mandatory overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none]"
-      >
-        {children}
-      </ul>
-      <button
-        aria-label="Next clients"
-        className="rounded-full bg-navy p-2 text-white hover:bg-brand"
-        onClick={() => move(1)}
-      >
-        <ChevronRight />
-      </button>
+    <div onPointerEnter={handlePointer} onPointerLeave={handlePointer}>
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          aria-label="Previous clients"
+          className="shrink-0 rounded-full bg-navy p-2 text-white hover:bg-brand motion-safe:transition-colors"
+          onClick={() => move(-1)}
+        >
+          <ChevronLeft />
+        </button>
+        <div
+          ref={viewport}
+          role="region"
+          aria-label="Client logo carousel"
+          tabIndex={0}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          className="flex flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <ul aria-label="Our clients" className="flex shrink-0">
+            {children}
+          </ul>
+          <ul aria-hidden="true" className="flex shrink-0">
+            {children}
+          </ul>
+        </div>
+        <button
+          type="button"
+          aria-label="Next clients"
+          className="shrink-0 rounded-full bg-navy p-2 text-white hover:bg-brand motion-safe:transition-colors"
+          onClick={() => move(1)}
+        >
+          <ChevronRight />
+        </button>
+      </div>
+      <div className="mt-2 flex justify-center">
+        <button
+          type="button"
+          aria-label={label}
+          aria-pressed={reducedMotion ? undefined : userPaused}
+          disabled={reducedMotion}
+          className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-navy hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-colors"
+          onClick={() => setUserPaused((paused) => !paused)}
+        >
+          {userPaused || reducedMotion ? (
+            <Play aria-hidden size={14} />
+          ) : (
+            <Pause aria-hidden size={14} />
+          )}
+          {reducedMotion ? "Reduced motion" : userPaused ? "Play" : "Pause"}
+        </button>
+      </div>
     </div>
   );
 }
