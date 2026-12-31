@@ -10,6 +10,8 @@ import {
 export default function Scroller({ children }: { children: ReactNode }) {
   const viewport = useRef<HTMLDivElement>(null);
   const holdUntil = useRef(0);
+  const position = useRef(0);
+  const lastApplied = useRef(0);
   const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -39,18 +41,36 @@ export default function Scroller({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!active) return;
+    const row = viewport.current;
+    if (!row) return;
+    position.current = row.scrollLeft;
+    lastApplied.current = row.scrollLeft;
     let frame = 0;
     let previous = performance.now();
     const tick = (now: number) => {
       const row = viewport.current;
       const elapsed = Math.min(now - previous, 64);
       previous = now;
-      if (row && now >= holdUntil.current) {
+      if (row) {
         const half = row.scrollWidth / 2;
         if (half > row.clientWidth) {
-          let next = row.scrollLeft + elapsed * 0.04;
-          if (next >= half) next -= half;
-          row.scrollLeft = next;
+          // WebKit truncates fractional scrollLeft values, so track the
+          // fractional position separately and apply whole pixels.
+          if (Math.abs(row.scrollLeft - lastApplied.current) > 0.5) {
+            position.current = row.scrollLeft;
+          }
+          if (now >= holdUntil.current) {
+            let next = position.current + elapsed * 0.04;
+            if (next >= half) next %= half;
+            position.current = next;
+            if (Math.abs(row.scrollLeft - next) > 0.01) {
+              row.scrollLeft = next;
+            }
+            lastApplied.current = row.scrollLeft;
+          } else {
+            position.current = row.scrollLeft;
+            lastApplied.current = row.scrollLeft;
+          }
         }
       }
       frame = requestAnimationFrame(tick);
