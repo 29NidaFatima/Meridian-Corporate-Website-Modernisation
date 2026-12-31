@@ -1,5 +1,7 @@
 # Phase 1 private review — 31 December 2026
 
+**Verified application revision `538d1b5`: [GitHub Actions run 2](https://github.com/29NidaFatima/Meridian-Corporate-Website-Modernisation/actions/runs/52941058208) succeeded in 2m 33s.** Ubuntu, Node 22: clean npm installation, formatting, lint, typecheck, three Vitest tests, production build and 39/39 Playwright tests (13 per engine) passed. TC-09 and TC-11 passed in CI. The macOS Firefox profile issue is local. TC-08 still requires a protected HTTPS deployment.
+
 **Hosted validation:** [GitHub Actions run 1](https://github.com/29NidaFatima/Meridian-Corporate-Website-Modernisation/actions/runs/52940490287) launched all three browsers. 31 tests passed. Eight Firefox refresh checks rejected HTTP 304 responses. The revised test requires 200 on first load, accepts 200 or 304 on refresh and verifies the same path and heading. See the [latest workflow](https://github.com/29NidaFatima/Meridian-Corporate-Website-Modernisation/actions/workflows/ci.yml) for results by revision.
 
 Local macOS ARM64, Node 20.20.2, npm 10.8.2. See [foundation history](foundation-report.md) for earlier milestone findings.
@@ -12,7 +14,7 @@ Rechecked the eight live pages in Chromium. Each returned 200 with visible text 
 | Presentation and accessibility (AM-05,06,09,10) | CSS, responsive banner, Navigation, Gallery, product layouts, image derivatives           | Build, lint, typecheck, three Vitest checks passed. WebKit caught transient low contrast while navigation faded in; removed that animation.                                     |
 | Static QA (AM-01–10)                            | Tests, screenshots, Lighthouse summaries and documentation                                | Final Chromium 13/13, WebKit 13/13. Firefox profile startup failed on the first case; 12 unrun. Firefox stays enabled in CI. Local audit found zero dependency vulnerabilities. |
 
-TC-01–07, TC-10, TC-13 and TC-14 passed for the exercised review journeys in the two working engines and the catalogue comparison. All eight exported paths and five design widths tested. No calls or emails sent. TC-08, TC-09 and TC-11 remain partial pending hosted checks and Firefox. TC-12 mobile Lighthouse 12.8.2:
+TC-01–07, TC-10, TC-13 and TC-14 passed for the exercised review journeys and the catalogue comparison. All eight exported paths and five design widths tested. No calls or emails sent. TC-12 mobile Lighthouse 12.8.2:
 
 | Page                                              | Performance | Accessibility | Best practices | SEO |   LCP | CLS |
 | ------------------------------------------------- | ----------: | ------------: | -------------: | --: | ----: | --: |
