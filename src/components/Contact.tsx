@@ -1,7 +1,8 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import { resolveContactEmail } from "../lib/contact";
 const phones = ["504621325", "504305608", "503120526"];
-const email = "info@apexmeridian.com";
 export function ContactDetails({ compact = false }: { compact?: boolean }) {
+  const email = resolveContactEmail();
   return (
     <div
       className={
@@ -18,7 +19,13 @@ export function ContactDetails({ compact = false }: { compact?: boolean }) {
       )}
       <span className="flex items-center gap-2">
         <Mail size={16} aria-hidden />
-        {email} <small>(proposed)</small>
+        {email.active ? (
+          <a href={`mailto:${email.address}`}>{email.address}</a>
+        ) : (
+          <>
+            {email.address} <small>(proposed)</small>
+          </>
+        )}
       </span>
       {phones.map((number) => (
         <a
