@@ -39,3 +39,12 @@ Branch `feat/image-quality-carousel` (from `feat/phase-one` at `6cd7efe`) adds A
 | References   | 97 / 2.7 s / 312 KB        | 96 / 2.8 s / 307 KB       | 128 → 125 KB                     |
 
 Evidence: [before](evidence/image-quality-before.json), [after](evidence/image-quality-after.json). Review-only `noindex` still limits SEO; official mark permissions and six retained logos remain open approvals.
+
+## Email configuration — 31 December 2026
+
+Branch `feat/email-configuration` (from `feat/phase-one` at `3cfa715`) adds optional build-time `CONTACT_EMAIL` configuration for the public contact blocks. See [email-configuration.md](email-configuration.md) for setup, validation and the separate live-mailbox/DNS release steps.
+
+- Local checks passed: `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test` (6 files, 10 tests) and `npm run build`.
+- Default build: `out/index.html` contains no `mailto:` link and keeps the proposed address with `(proposed)`.
+- Configured build (`CONTACT_EMAIL=sales@example.com`): `out/index.html` contains two `mailto:` links (header compact strip and footer contact block) and no proposed label. Invalid input (`CONTACT_EMAIL='not an email'`) failed the build with `CONTACT_EMAIL must be a single valid email address when set.`
+- Playwright Chromium 17/17 and WebKit 17/17 passed locally (34 passed); local macOS Firefox is affected by the known profile-folder startup issue, so GitHub Actions is the three-engine check.

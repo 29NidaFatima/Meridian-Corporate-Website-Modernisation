@@ -1,6 +1,6 @@
 # Apex Meridian
 
-Eight static pages rebranded for private review. The [inventory](docs/content-inventory.md) maps the reference to the build. See [client approvals](docs/client-approvals.md) before publishing. Keep this repository private: inherited claims, names, numbers and imagery remain provisional. No environment variables or external services required.
+Eight static pages rebranded for private review. The [inventory](docs/content-inventory.md) maps the reference to the build. See [client approvals](docs/client-approvals.md) before publishing. Keep this repository private: inherited claims, names, numbers and imagery remain provisional. No environment variables are required for the default review build. Optional public contact-email configuration is documented in [email configuration](docs/email-configuration.md).
 
 Use Node 22 LTS (CI) and npm. Local validation used Node 20.20.2 and npm 10.8.2.
 
