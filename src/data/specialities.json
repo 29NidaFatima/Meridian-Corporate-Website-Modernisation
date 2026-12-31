@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Boiler Water Chemicals",
+    "items": [
+      "Scale Inhibitors",
+      "Oxygen Scavengers",
+      "Steam Line Treatment",
+      "Fuel Treatment",
+      "Antifoam",
+      "Feed and Control Systems",
+      "System Cleaners",
+      "Closed Loop Treatment"
+    ]
+  },
+  {
+    "title": "Cooling Water Chemicals",
+    "items": [
+      "Scale and Corrosion Inhibitors",
+      "Biocides — Oxidizing and Non-Oxidizing",
+      "Antifoam",
+      "Feed and Control Systems",
+      "System Cleaners",
+      "Advanced Oxidation System"
+    ]
+  },
+  {
+    "title": "Waste Water",
+    "items": [
+      "Coagulants",
+      "Flocculants",
+      "Algaecides",
+      "De-foamers",
+      "Bio-augmentation",
+      "Odor Control",
+      "Chemical Application Systems"
+    ]
+  },
+  {
+    "title": "Reverse Osmosis Products and Services - RO Chemicals",
+    "items": [
+      "RO Antiscalant",
+      "Membrane Cleaning Chemicals",
+      "Membrane Autopsy"
+    ]
+  },
+  {
+    "title": "Water Treatment Chemicals",
+    "items": [
+      "Algaecides",
+      "Antifoams",
+      "Coagulants",
+      "Corrosion Inhibitors",
+      "Disinfectants",
+      "Polymers",
+      "Flocculants",
+      "Oxidants",
+      "PH Conditioners"
+    ]
+  },
+  {
+    "title": "RO Membranes",
+    "items": [
+      "Sea Water",
+      "Brackish Water",
+      "Nano Filtration",
+      "Ultrafiltration",
+      "Low Pressure",
+      "Fouling Resistant",
+      "Ultra-Pure Water Residential"
+    ]
+  }
+]

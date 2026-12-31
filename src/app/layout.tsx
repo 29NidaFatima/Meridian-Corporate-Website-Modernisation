@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import Navigation from "@/components/Navigation";
+import BackToTop from "@/components/BackToTop";
+import { pages } from "@/data/navigation";
+import "./globals.css";
+import { ContactDetails } from "@/components/Contact";
+import company from "@/data/company.json";
+const name = "Apex Meridian Co. Ltd";
+export const metadata: Metadata = {
+  title: { default: name, template: `%s | ${name}` },
+  robots: { index: false, follow: false },
+};
+function Logo() {
+  return (
+    <Image
+      src="/images/apex.webp"
+      width={450}
+      height={300}
+      alt={name}
+      className="w-24 sm:w-32"
+      priority
+    />
+  );
+}
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body id="top">
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white"
+        >
+          Skip to content
+        </a>
+        <header className="sticky top-0 z-20 bg-white shadow-sm">
+          <div className="bg-navy text-white">
+            <div className="wrap flex items-center justify-between gap-2 py-1.5 text-sm">
+              <ContactDetails compact />
+              <span className="text-xs font-medium">
+                Client review · Provisional information
+              </span>
+              <a
+                className="shrink-0 rounded-md bg-brand px-4 py-1.5 font-semibold hover:bg-white hover:text-brand"
+                href="#contact"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+          <div className="wrap flex items-center justify-between gap-2 py-1 font-semibold lg:text-sm xl:text-base">
+            <Link href="/" className="flex items-center gap-3 text-navy">
+              <Logo />
+              <span className="text-sm sm:text-lg">
+                {name}
+                <span className="block text-xs text-brand sm:text-sm">
+                  Trading in Industrial Chemicals and Services
+                </span>
+              </span>
+            </Link>
+            <Navigation />
+          </div>
+        </header>
+        <main id="content" tabIndex={-1}>
+          {children}
+        </main>
+        <footer className="mt-16 border-t border-slate-200 bg-slate-50 text-sm">
+          <div className="wrap grid gap-9 py-12 md:grid-cols-[1.3fr_0.8fr_1fr]">
+            <div>
+              <Logo />
+              <p className="mt-4 font-semibold text-navy">
+                Trading in Industrial Chemicals and Services
+              </p>
+              <p>{company.accreditation}</p>
+            </div>
+            <div>
+              <h2>Quick Link</h2>
+              {pages.map((p) => (
+                <a
+                  key={p.href}
+                  className="block py-1 hover:underline"
+                  href={p.href}
+                >
+                  {p.label.replace(
+                    "&",
+                    p.href === "/product-and-services/" ? "And" : "and",
+                  )}
+                </a>
+              ))}
+              <a className="block py-2 hover:underline" href="#contact">
+                Contact Us
+              </a>
+            </div>
+            <section id="contact" tabIndex={-1}>
+              <h2>Address</h2>
+              <ContactDetails />
+            </section>
+          </div>
+          <div className="bg-navy py-4 text-center text-sm text-white">
+            Copyright © {new Date().getFullYear()} {name}
+          </div>
+        </footer>
+        <BackToTop />
+      </body>
+    </html>
+  );
+}

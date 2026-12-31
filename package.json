@@ -1,0 +1,41 @@
+{
+  "name": "apex-meridian-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "serve out -l tcp://127.0.0.1:4173 --no-clipboard",
+    "lint": "eslint . --max-warnings 0",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^1.98.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "~5.9.3",
+    "eslint": "^9",
+    "eslint-config-next": "^16.5.3",
+    "prettier": "^3",
+    "vitest": "^4",
+    "jsdom": "^27",
+    "@testing-library/react": "^16",
+    "@testing-library/dom": "^10",
+    "@testing-library/user-event": "^14",
+    "serve": "^14",
+    "@axe-core/playwright": "^4"
+  }
+}
