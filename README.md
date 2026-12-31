@@ -1,4 +1,4 @@
-# Apex Meridian — Phase 1 private review
+# Apex Meridian 
 
 Eight static pages rebranded for private review. The [inventory](docs/content-inventory.md) maps the reference to the build. See [client approvals](docs/client-approvals.md) before publishing. Keep this repository private: inherited claims, names, numbers and imagery remain provisional. No environment variables or external services required.
 
