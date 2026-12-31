@@ -30,7 +30,7 @@ Branch `feat/image-quality-carousel` (from `feat/phase-one` at `6cd7efe`) adds A
 - `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test` (4 files, 5 tests) and `npm run build` passed locally.
 - Playwright passed 16/16 in Chromium and 16/16 in WebKit locally, including automatic carousel motion, hover/focus pause, Pause/Play, reduced-motion fallback, manual controls, responsive AVIF/WebP sources, lazy loading, SVG marks and flask icons. Local macOS Firefox still hits the pre-existing profile-folder startup issue; GitHub Actions is the three-engine check.
 - Image transfer fell 43–70% on seven of eight routes and 2–36% on References; Lighthouse mobile performance moved 96→98 (home), 97→98 (Product List) and 97→96 (References, within run noise), with 100 accessibility, 100 best practices, 63 SEO and CLS 0 throughout.
-- GitHub Actions result for this branch: pending at the time of writing; this line will be updated after the push.
+- GitHub Actions: [run 52951064916](https://github.com/29NidaFatima/Meridian-Corporate-Website-Modernisation/actions/runs/52951064916) passed for application revision `2026d86` (Ubuntu, Node 22): clean install, format, lint, typecheck, 5 Vitest tests, build and 48/48 Playwright tests (16 per engine, including Firefox) passed.
 
 | Page         | Before: Perf / LCP / bytes | After: Perf / LCP / bytes | Image bytes 375px before → after |
 | ------------ | -------------------------- | ------------------------- | -------------------------------- |

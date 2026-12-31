@@ -74,5 +74,5 @@ Local Lighthouse scores vary by a few points between runs; the references change
 
 - `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test` (4 files, 5 tests, including manifest/asset integrity), `npm run build` and Playwright Chromium + WebKit (16 tests per engine, 32 total) pass locally.
 - New browser checks cover automatic movement, hover pause, keyboard-focus pause, Pause/Play, reduced-motion static mode with manual controls, responsive AVIF/WebP sources, lazy loading, SVG client marks, all 650 slugs, flask appearance/dimensions and the original flask asset.
-- Local macOS Firefox remains affected by the pre-existing Playwright profile-folder startup issue; GitHub Actions Ubuntu is the three-engine verification path.
+- Local macOS Firefox remains affected by the pre-existing Playwright profile-folder startup issue; [GitHub Actions run 52951064916](https://github.com/29NidaFatima/Meridian-Corporate-Website-Modernisation/actions/runs/52951064916) passed all 48 Playwright tests across Chromium, Firefox and WebKit for revision `2026d86`.
 - The high-resolution marks are clearer but cannot make unresolved identity/permission questions disappear. Client approval is still required for every mark, especially the six retained marks and any official redesign whose layout differs from the inherited snapshot.
