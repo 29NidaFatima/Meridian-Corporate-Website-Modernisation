@@ -1,5 +1,7 @@
 # Phase 1 private review — 31 December 2026
 
+**Hosted validation:** [GitHub Actions run 1](https://github.com/29NidaFatima/Meridian-Corporate-Website-Modernisation/actions/runs/52940490287) launched all three browsers. 31 tests passed. Eight Firefox refresh checks rejected HTTP 304 responses. The revised test requires 200 on first load, accepts 200 or 304 on refresh and verifies the same path and heading. See the [latest workflow](https://github.com/29NidaFatima/Meridian-Corporate-Website-Modernisation/actions/workflows/ci.yml) for results by revision.
+
 Local macOS ARM64, Node 20.20.2, npm 10.8.2. See [foundation history](foundation-report.md) for earlier milestone findings.
 
 Rechecked the eight live pages in Chromium. Each returned 200 with visible text identical to the audit snapshot. All seven expanded product groups matched after expansion settled. The [approval register](client-approvals.md) lists content differences.

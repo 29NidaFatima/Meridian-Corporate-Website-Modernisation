@@ -1,6 +1,6 @@
 # Acceptance checks
 
-Precondition: install dependencies and browser binaries, build, then run the README suite against the exported site. For manual review use the local preview and inventory. Actual outcomes and evidence by ID are in [test-report.md](test-report.md).
+Precondition: install dependencies and browser binaries, build, then run the README suite against the exported site. For manual review use the local preview and inventory. Actual outcomes and evidence by ID are in [test-report.md](test-report.md). TC-01 requires an initial 200. A refresh may revalidate cached HTML with 304; the URL and heading must remain unchanged.
 
 | ID    | AM       | Steps                                                                           | Expected                                                       |
 | ----- | -------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------- |

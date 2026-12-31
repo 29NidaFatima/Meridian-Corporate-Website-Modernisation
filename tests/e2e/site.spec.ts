@@ -18,7 +18,12 @@ for (const path of routes) {
       if (r.status() >= 400) errors.push(r.url());
     });
     expect((await page.goto(path))?.status()).toBe(200);
-    expect((await page.reload())?.status()).toBe(200);
+    const heading = await page.locator("h1").innerText();
+    // Firefox exposes the server's 304 response on cache revalidation.
+    const refresh = await page.reload();
+    expect([200, 304]).toContain(refresh?.status());
+    expect(new URL(page.url()).pathname).toBe(path);
+    await expect(page.locator("h1")).toHaveText(heading);
     await expect(page.locator("h1")).toHaveCount(1);
     // The owner's personal name is retained in the management list.
     const content = await page.locator("body").innerText();
