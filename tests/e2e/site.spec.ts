@@ -44,7 +44,10 @@ for (const path of routes) {
       ).toBeLessThanOrEqual(width);
     }
     const pause = page.getByRole("button", { name: "Pause client carousel" });
-    if (await pause.count()) await pause.click();
+    if (await pause.count()) {
+      await pause.focus();
+      await page.keyboard.press("Enter");
+    }
     for (const image of await page.locator("img").all()) {
       await image.evaluate((el) =>
         el.scrollIntoView({ block: "center", inline: "center" }),
@@ -126,10 +129,10 @@ test("review content, logo strip and references", async ({ page }) => {
   const carousel = page.getByRole("region", {
     name: "Client logo carousel",
   });
-  await page.getByRole("button", { name: "Next clients" }).click();
-  await expect
-    .poll(() => carousel.evaluate((row) => row.scrollLeft))
-    .toBeGreaterThan(0);
+  await expect(carousel).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /Previous clients|Next clients/ }),
+  ).toHaveCount(0);
   await expect(page.locator("footer a[href^='tel:']")).toHaveCount(3);
   await expect(page.locator("footer")).toContainText(
     "info@apexmeridian.com (proposed)",
@@ -172,6 +175,14 @@ test("client carousel loops automatically and respects pause controls", async ({
     name: "Client logo carousel",
   });
   await carousel.scrollIntoViewIfNeeded();
+  await expect(
+    page.getByRole("button", { name: /Previous clients|Next clients/ }),
+  ).toHaveCount(0);
+  const pause = page.getByRole("button", { name: "Pause client carousel" });
+  const hiddenBox = await pause.boundingBox();
+  expect(hiddenBox).not.toBeNull();
+  expect(hiddenBox!.width).toBeLessThanOrEqual(2);
+  expect(hiddenBox!.height).toBeLessThanOrEqual(2);
   await expect
     .poll(() => carousel.evaluate((row) => row.scrollLeft), { timeout: 5000 })
     .toBeGreaterThan(2);
@@ -197,7 +208,15 @@ test("client carousel loops automatically and respects pause controls", async ({
   await expect
     .poll(() => carousel.evaluate((row) => row.scrollLeft))
     .toBeGreaterThan(focusedAt + 2);
-  await page.getByRole("button", { name: "Pause client carousel" }).click();
+  await pause.focus();
+  const visibleBox = await pause.boundingBox();
+  expect(visibleBox).not.toBeNull();
+  expect(visibleBox!.width).toBeGreaterThan(20);
+  expect(visibleBox!.height).toBeGreaterThan(16);
+  await page.keyboard.press("Enter");
+  const play = page.getByRole("button", { name: "Play client carousel" });
+  await expect(play).toHaveAttribute("aria-pressed", "true");
+  await play.evaluate((el) => (el as HTMLElement).blur());
   await page.mouse.move(0, 0);
   await page.waitForTimeout(120);
   const userPausedAt = await carousel.evaluate((row) => row.scrollLeft);
@@ -205,15 +224,52 @@ test("client carousel loops automatically and respects pause controls", async ({
   expect(
     Math.abs((await carousel.evaluate((row) => row.scrollLeft)) - userPausedAt),
   ).toBeLessThan(0.5);
-  await page.getByRole("button", { name: "Play client carousel" }).click();
+  await play.focus();
+  await page.keyboard.press("Enter");
+  await expect(pause).toHaveAttribute("aria-pressed", "false");
+  await pause.evaluate((el) => (el as HTMLElement).blur());
   await page.mouse.move(0, 0);
   await expect
     .poll(() => carousel.evaluate((row) => row.scrollLeft))
     .toBeGreaterThan(userPausedAt + 2);
 });
+test("navbar, footer and contact links have no underline on hover", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["/", "/product-and-services/", "/references/"]) {
+    await page.goto(path);
+    const links = [
+      page.locator('header a[href="#contact"]'),
+      page.locator('header a[href^="tel:"]').first(),
+      page.locator('nav a[href="/"]'),
+      page.locator('footer a[href="/references/"]'),
+      page.locator('footer a[href="#contact"]'),
+      page.locator('footer a[href^="tel:"]').first(),
+    ];
+    for (const link of links) {
+      await link.scrollIntoViewIfNeeded();
+      await link.hover();
+      const styles = await link.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return {
+          decoration: s.textDecorationLine,
+          transition: s.transitionProperty,
+        };
+      });
+      expect(styles.decoration).toBe("none");
+      expect(styles.transition).toContain("color");
+    }
+    const footerLink = page.locator('footer a[href="/references/"]');
+    await footerLink.hover();
+    await expect
+      .poll(() => footerLink.evaluate((el) => getComputedStyle(el).color))
+      .toBe("rgb(18, 115, 65)");
+  }
+});
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-  test("keeps the carousel static while preserving manual controls", async ({
+  test("keeps the carousel static while preserving accessible pause state", async ({
     page,
   }) => {
     await page.goto("/");
@@ -222,19 +278,15 @@ test.describe("reduced motion", () => {
     });
     await carousel.scrollIntoViewIfNeeded();
     await expect(
+      page.getByRole("button", { name: /Previous clients|Next clients/ }),
+    ).toHaveCount(0);
+    await expect(
       page.getByRole("button", {
         name: "Automatic carousel paused for reduced motion",
       }),
     ).toBeDisabled();
     await page.waitForTimeout(450);
     expect(await carousel.evaluate((row) => row.scrollLeft)).toBe(0);
-    await page.getByRole("button", { name: "Next clients" }).click();
-    await expect
-      .poll(() => carousel.evaluate((row) => row.scrollLeft))
-      .toBeGreaterThan(0);
-    const movedTo = await carousel.evaluate((row) => row.scrollLeft);
-    await page.waitForTimeout(300);
-    expect(await carousel.evaluate((row) => row.scrollLeft)).toBe(movedTo);
   });
 });
 test("responsive images, lazy loading and product flask icons", async ({
