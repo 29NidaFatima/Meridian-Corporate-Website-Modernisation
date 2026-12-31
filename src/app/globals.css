@@ -90,6 +90,10 @@
   width: min(93%, 80rem);
   margin-inline: auto;
 }
+.product-item {
+  padding-left: 25px;
+  background: url("/images/flask.png") no-repeat 4px 4px / 15px 18px;
+}
 .hero {
   position: relative;
   max-width: 1920px;

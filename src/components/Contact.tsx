@@ -23,7 +23,7 @@ export function ContactDetails({ compact = false }: { compact?: boolean }) {
       {phones.map((number) => (
         <a
           key={number}
-          className={`flex items-center gap-2 hover:underline ${compact ? "hidden min-[1150px]:flex" : ""}`}
+          className={`flex items-center gap-2 ${compact ? "hidden min-[1150px]:flex" : ""}`}
           href={`tel:+966${number}`}
         >
           <Phone size={15} aria-hidden />

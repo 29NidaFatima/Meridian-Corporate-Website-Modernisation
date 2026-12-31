@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Banner, Row } from "@/components/Media";
+import ResponsiveImage from "@/components/ResponsiveImage";
 import { ClientGrid } from "@/components/Clients";
 export const metadata = {
   title: "References",
@@ -14,11 +14,12 @@ export default function References() {
           media={
             <>
               <h1 className="text-center after:mx-auto">References</h1>
-              <Image
-                src="/images/welcome.webp"
+              <ResponsiveImage
+                name="welcome"
                 alt=""
                 width={406}
                 height={229}
+                sizes="208px"
                 className="mx-auto max-w-52"
               />
             </>

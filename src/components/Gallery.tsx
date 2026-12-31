@@ -1,16 +1,18 @@
 "use client";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
+import ResponsiveImage, { type ImageName } from "./ResponsiveImage";
 type Slide = { image: string; alt: string };
 export default function Gallery({
   slides,
   label,
   wide = false,
+  priority = false,
 }: {
   slides: Slide[];
   label: string;
   wide?: boolean;
+  priority?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const slide = slides[index];
@@ -20,22 +22,14 @@ export default function Gallery({
       aria-label={label}
       className={`relative overflow-hidden bg-white ${wide ? "aspect-[3.84]" : "aspect-[1.15] rounded-2xl shadow-md"}`}
     >
-      <picture>
-        {wide && (
-          <source
-            media="(max-width: 640px)"
-            srcSet={`/images/${slide.image}-800.webp`}
-          />
-        )}
-        <Image
-          src={`/images/${slide.image}.webp`}
-          alt={slide.alt}
-          fill
-          loading="eager"
-          fetchPriority="high"
-          className={wide ? "object-cover" : "object-contain"}
-        />
-      </picture>
+      <ResponsiveImage
+        name={slide.image as ImageName}
+        alt={slide.alt}
+        fill
+        priority={priority}
+        sizes={wide ? "100vw" : "(min-width: 768px) 448px, 93vw"}
+        className={wide ? "object-cover" : "object-contain"}
+      />
       <span className="sr-only" aria-live="polite">
         {index + 1} of {slides.length}: {slide.alt}
       </span>
