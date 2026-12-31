@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:4180/",
+  "version": "12.8.2",
+  "scores": {
+    "Performance": 0.96,
+    "Accessibility": 1,
+    "Best Practices": 1,
+    "SEO": 0.63
+  },
+  "metrics": {
+    "largest-contentful-paint": "2.8 s",
+    "cumulative-layout-shift": "0",
+    "first-contentful-paint": "0.8 s",
+    "total-blocking-time": "0 ms",
+    "is-crawlable": 0
+  }
+}

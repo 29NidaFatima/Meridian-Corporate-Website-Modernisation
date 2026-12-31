@@ -1,0 +1,153 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+const routes = [
+  "/",
+  "/product-and-services/",
+  "/bulk-chemical/",
+  "/speciality-chemical/",
+  "/cleaning-and-disinfection-services/",
+  "/product-list/",
+  "/logistics-and-warehouse/",
+  "/references/",
+];
+for (const path of routes) {
+  test(`static route ${path}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("response", (r) => {
+      if (r.status() >= 400) errors.push(r.url());
+    });
+    expect((await page.goto(path))?.status()).toBe(200);
+    expect((await page.reload())?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    // The owner's personal name is retained in the management list.
+    const content = await page.locator("body").innerText();
+    expect(content.replace("Seham Yousaf Munshi", "")).not.toMatch(
+      /seham|munshi|pending approval|await confirmation/i,
+    );
+    expect(await page.title()).toContain("Apex Meridian Co. Ltd");
+    expect(await page.locator("head").innerHTML()).not.toMatch(/seham|munshi/i);
+    await expect(page.locator("meta[name=robots]")).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        `${path} at ${width}`,
+      ).toBeLessThanOrEqual(width);
+    }
+    for (const image of await page.locator("img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          image.evaluate((el) => (el as HTMLImageElement).naturalWidth),
+        )
+        .toBeGreaterThan(0);
+    }
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual(
+      [],
+    );
+    expect(errors).toEqual([]);
+  });
+}
+test("mobile disclosure, product list, back and contact", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("button", { name: "Product categories" }).click();
+  await page.getByRole("link", { name: "Product List" }).click();
+  await expect(page).toHaveURL(/product-list\/$/);
+  const groups = page.locator("details");
+  await expect(groups).toHaveCount(7);
+  for (const [i, count] of [50, 116, 95, 261, 6, 23, 99].entries()) {
+    const group = groups.nth(i);
+    await group.locator("summary").click();
+    await expect(group.locator("li")).toHaveCount(count);
+    await expect(group.locator("li").first()).toBeVisible();
+  }
+  await page.getByRole("link", { name: "BACK" }).click();
+  await expect(page).toHaveURL(/product-and-services\/$/);
+  await page.locator("header").getByText("Contact Us").click();
+  await expect(page.locator("#contact")).toBeInViewport();
+});
+test("keyboard navigation and image controls", async ({
+  page,
+  browserName,
+}) => {
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Product categories" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  // macOS WebKit uses Option+Tab to include links in keyboard navigation.
+  await page.keyboard.press(
+    browserName === "webkit" && process.platform === "darwin"
+      ? "Alt+Tab"
+      : "Tab",
+  );
+  await expect(page.getByRole("link", { name: "Bulk Chemical" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await page.getByRole("button", { name: "Next image" }).click();
+  await expect(
+    page.getByAltText("Laboratory pipette and glassware"),
+  ).toBeVisible();
+});
+test("overview links and detail return journeys", async ({ page }) => {
+  await page.goto("/product-and-services/");
+  for (const path of routes.slice(2, 6)) {
+    await page.locator(`main a[href="${path}"]`).click();
+    await expect(page).toHaveURL(`http://127.0.0.1:4173${path}`);
+    await page.getByRole("link", { name: "BACK" }).click();
+    await expect(page).toHaveURL(/product-and-services\/$/);
+  }
+});
+test("review content, logo strip and references", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await expect(page.locator("main dt")).toHaveCount(4);
+  await expect(page.locator("main")).toContainText("Gaznafer Ali Khan");
+  await expect(page.locator("main")).toContainText("specialized warehouses");
+  const strip = page.getByRole("list", { name: "Our clients" });
+  await expect(strip.locator("img")).toHaveCount(8);
+  await page.getByRole("button", { name: "Next clients" }).click();
+  await expect
+    .poll(() => strip.evaluate((row) => row.scrollLeft))
+    .toBeGreaterThan(0);
+  await expect(page.locator("footer a[href^='tel:']")).toHaveCount(3);
+  await expect(page.locator("footer")).toContainText(
+    "info@apexmeridian.com (proposed)",
+  );
+  await expect(page.locator("a[href^='mailto:']")).toHaveCount(0);
+  await page.locator('footer a[href="/references/"]').click();
+  await expect(page.locator("main li img")).toHaveCount(20);
+});
+test("desktop dropdown, primary and footer navigation", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  await nav.getByRole("link", { name: "Product & Services" }).hover();
+  await expect(
+    nav.getByRole("link", { name: "Speciality Chemical" }),
+  ).toBeVisible();
+  for (const selector of ["nav", "footer"]) {
+    const paths = await page
+      .locator(`${selector} a[href^="/"]`)
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    expect(paths).toEqual(
+      selector === "nav"
+        ? routes
+        : [routes[0], routes[1], routes[6], routes[7]],
+    );
+  }
+  await nav.getByRole("link", { name: "Logistics & Warehouse" }).click();
+  await expect(page.locator("main")).toContainText("70 percent");
+  await expect(page.locator("main img[src*='logist']")).toHaveCount(3);
+  await page.getByRole("button", { name: "Next image" }).click();
+  await expect(
+    page.getByAltText("Trucks lined up for transport"),
+  ).toBeVisible();
+});

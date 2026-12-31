@@ -1,0 +1,20 @@
+# Phase 1 private review — 31 December 2026
+
+Local macOS ARM64, Node 20.20.2, npm 10.8.2. See [foundation history](foundation-report.md) for earlier milestone findings.
+
+Rechecked the eight live pages in Chromium. Each returned 200 with visible text identical to the audit snapshot. All seven expanded product groups matched after expansion settled. The [approval register](client-approvals.md) lists content differences.
+
+| Review milestone                                | Changes                                                                                   | Validation                                                                                                                                                                      |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Replication and rebranding (AM-01–04,07)        | `company.json`, page routes, layout, Contact, Clients, Scroller, logos, rebranded tankers | Lint, typecheck, build and three Vitest checks passed. Browser checks identified the homepage title and undersized footer contact link; both corrected.                         |
+| Presentation and accessibility (AM-05,06,09,10) | CSS, responsive banner, Navigation, Gallery, product layouts, image derivatives           | Build, lint, typecheck, three Vitest checks passed. WebKit caught transient low contrast while navigation faded in; removed that animation.                                     |
+| Static QA (AM-01–10)                            | Tests, screenshots, Lighthouse summaries and documentation                                | Final Chromium 13/13, WebKit 13/13. Firefox profile startup failed on the first case; 12 unrun. Firefox stays enabled in CI. Local audit found zero dependency vulnerabilities. |
+
+TC-01–07, TC-10, TC-13 and TC-14 passed for the exercised review journeys in the two working engines and the catalogue comparison. All eight exported paths and five design widths tested. No calls or emails sent. TC-08, TC-09 and TC-11 remain partial pending hosted checks and Firefox. TC-12 mobile Lighthouse 12.8.2:
+
+| Page                                              | Performance | Accessibility | Best practices | SEO |   LCP | CLS |
+| ------------------------------------------------- | ----------: | ------------: | -------------: | --: | ----: | --: |
+| [Home](evidence/final-lighthouse.json)            |          96 |           100 |            100 |  63 | 2.8 s |   0 |
+| [Product list](evidence/products-lighthouse.json) |          97 |           100 |            100 |  63 | 2.5 s |   0 |
+
+Review noindex limits SEO. Home LCP exceeded 2.5 seconds. No field INP measurement. Automated scans cannot certify accessibility. Current captures: [home](evidence/home1440.webp), [mobile](evidence/home375.webp), [tablet landscape](evidence/home1024.webp), [list](evidence/product-list1440.webp), [specialities](evidence/speciality-chemical1440.webp), [references](evidence/references1440.webp) and [logistics](evidence/logistics-and-warehouse1440.webp).
