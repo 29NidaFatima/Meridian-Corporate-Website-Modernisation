@@ -41,6 +41,8 @@ export default function Scroller({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!active) return;
+    // Do not wait for the state update when the page loads with reduced motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const row = viewport.current;
     if (!row) return;
     position.current = row.scrollLeft;
