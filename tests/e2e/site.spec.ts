@@ -43,8 +43,12 @@ for (const path of routes) {
         `${path} at ${width}`,
       ).toBeLessThanOrEqual(width);
     }
+    const pause = page.getByRole("button", { name: "Pause client carousel" });
+    if (await pause.count()) await pause.click();
     for (const image of await page.locator("img").all()) {
-      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((el) =>
+        el.scrollIntoView({ block: "center", inline: "center" }),
+      );
       await expect
         .poll(() =>
           image.evaluate((el) => (el as HTMLImageElement).naturalWidth),
@@ -119,9 +123,12 @@ test("review content, logo strip and references", async ({ page }) => {
   await expect(page.locator("main")).toContainText("specialized warehouses");
   const strip = page.getByRole("list", { name: "Our clients" });
   await expect(strip.locator("img")).toHaveCount(8);
+  const carousel = page.getByRole("region", {
+    name: "Client logo carousel",
+  });
   await page.getByRole("button", { name: "Next clients" }).click();
   await expect
-    .poll(() => strip.evaluate((row) => row.scrollLeft))
+    .poll(() => carousel.evaluate((row) => row.scrollLeft))
     .toBeGreaterThan(0);
   await expect(page.locator("footer a[href^='tel:']")).toHaveCount(3);
   await expect(page.locator("footer")).toContainText(
@@ -155,4 +162,144 @@ test("desktop dropdown, primary and footer navigation", async ({ page }) => {
   await expect(
     page.getByAltText("Trucks lined up for transport"),
   ).toBeVisible();
+});
+test("client carousel loops automatically and respects pause controls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.goto("/");
+  const carousel = page.getByRole("region", {
+    name: "Client logo carousel",
+  });
+  await carousel.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => carousel.evaluate((row) => row.scrollLeft), { timeout: 5000 })
+    .toBeGreaterThan(2);
+  await carousel.hover();
+  await page.waitForTimeout(120);
+  const hoveredAt = await carousel.evaluate((row) => row.scrollLeft);
+  await page.waitForTimeout(350);
+  expect(
+    Math.abs((await carousel.evaluate((row) => row.scrollLeft)) - hoveredAt),
+  ).toBeLessThan(0.5);
+  await page.mouse.move(0, 0);
+  await expect
+    .poll(() => carousel.evaluate((row) => row.scrollLeft))
+    .toBeGreaterThan(hoveredAt + 2);
+  await carousel.focus();
+  await page.waitForTimeout(120);
+  const focusedAt = await carousel.evaluate((row) => row.scrollLeft);
+  await page.waitForTimeout(350);
+  expect(
+    Math.abs((await carousel.evaluate((row) => row.scrollLeft)) - focusedAt),
+  ).toBeLessThan(0.5);
+  await carousel.evaluate((el) => (el as HTMLElement).blur());
+  await expect
+    .poll(() => carousel.evaluate((row) => row.scrollLeft))
+    .toBeGreaterThan(focusedAt + 2);
+  await page.getByRole("button", { name: "Pause client carousel" }).click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(120);
+  const userPausedAt = await carousel.evaluate((row) => row.scrollLeft);
+  await page.waitForTimeout(350);
+  expect(
+    Math.abs((await carousel.evaluate((row) => row.scrollLeft)) - userPausedAt),
+  ).toBeLessThan(0.5);
+  await page.getByRole("button", { name: "Play client carousel" }).click();
+  await page.mouse.move(0, 0);
+  await expect
+    .poll(() => carousel.evaluate((row) => row.scrollLeft))
+    .toBeGreaterThan(userPausedAt + 2);
+});
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("keeps the carousel static while preserving manual controls", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const carousel = page.getByRole("region", {
+      name: "Client logo carousel",
+    });
+    await carousel.scrollIntoViewIfNeeded();
+    await expect(
+      page.getByRole("button", {
+        name: "Automatic carousel paused for reduced motion",
+      }),
+    ).toBeDisabled();
+    await page.waitForTimeout(450);
+    expect(await carousel.evaluate((row) => row.scrollLeft)).toBe(0);
+    await page.getByRole("button", { name: "Next clients" }).click();
+    await expect
+      .poll(() => carousel.evaluate((row) => row.scrollLeft))
+      .toBeGreaterThan(0);
+    const movedTo = await carousel.evaluate((row) => row.scrollLeft);
+    await page.waitForTimeout(300);
+    expect(await carousel.evaluate((row) => row.scrollLeft)).toBe(movedTo);
+  });
+});
+test("responsive images, lazy loading and product flask icons", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const hero = page.locator(".hero picture");
+  await expect(hero).toHaveCount(1);
+  await expect(hero.locator("source[type='image/avif']")).toHaveCount(1);
+  expect(
+    await hero.locator("source[type='image/avif']").getAttribute("srcset"),
+  ).toContain(".avif");
+  expect(
+    await hero.locator("source[type='image/avif']").getAttribute("srcset"),
+  ).toContain("640w");
+  await expect(page.locator(".hero img")).toHaveAttribute(
+    "fetchpriority",
+    "high",
+  );
+  const belowFoldImages = page.locator("main .wrap picture img");
+  expect(await belowFoldImages.count()).toBeGreaterThan(4);
+  for (const image of await belowFoldImages.all()) {
+    await expect(image).toHaveAttribute("loading", "lazy");
+  }
+  await expect(
+    page.getByRole("list", { name: "Our clients" }).locator("img").first(),
+  ).toHaveAttribute("loading", "lazy");
+  await page.goto("/references/");
+  const referenceLogos = page
+    .getByRole("list", { name: "Client references" })
+    .locator("img");
+  await expect(referenceLogos).toHaveCount(20);
+  const logoSources = await referenceLogos.evaluateAll((images) =>
+    images.map((image) => image.getAttribute("src")),
+  );
+  expect(logoSources).toContain("/images/clients/3.svg");
+  expect(logoSources).toContain("/images/clients/7.svg");
+  for (const image of await referenceLogos.all()) {
+    expect(await image.getAttribute("alt")).toBeTruthy();
+    await expect(image).toHaveAttribute("loading", "lazy");
+  }
+  await page.goto("/product-list/");
+  await expect(page.locator("li.product-item")).toHaveCount(650);
+  await page.locator("details").first().locator("summary").click();
+  const item = page.locator("li.product-item").first();
+  await expect(item).toBeVisible();
+  const iconStyle = await item.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      image: style.backgroundImage,
+      size: style.backgroundSize,
+      repeat: style.backgroundRepeat,
+      padding: style.paddingLeft,
+    };
+  });
+  expect(iconStyle.image).toContain("/images/flask.png");
+  expect(iconStyle.size).toBe("15px 18px");
+  expect(iconStyle.repeat).toBe("no-repeat");
+  expect(iconStyle.padding).toBe("25px");
+  const iconSize = await page.evaluate(async () => {
+    const image = new Image();
+    image.src = "/images/flask.png";
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  });
+  expect(iconSize).toEqual([21, 25]);
+  expect((await page.request.get("/images/flask.png")).status()).toBe(200);
 });
