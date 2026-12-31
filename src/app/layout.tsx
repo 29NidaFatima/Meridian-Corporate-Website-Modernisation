@@ -37,11 +37,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <header className="sticky top-0 z-20 bg-white shadow-sm">
           <div className="bg-navy text-white">
-            <div className="wrap flex items-center justify-between gap-2 py-1.5 text-sm">
+            <div className="wrap flex items-center justify-end gap-2 py-1.5 text-sm md:justify-between">
               <ContactDetails compact />
-              <span className="text-xs font-medium">
-                Client review · Provisional information
-              </span>
               <a
                 className="shrink-0 rounded-md bg-brand px-4 py-1.5 font-semibold hover:bg-white hover:text-brand"
                 href="#contact"
