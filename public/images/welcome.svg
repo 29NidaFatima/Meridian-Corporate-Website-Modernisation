@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 458">
+  <title>Handshake</title>
+  <g stroke="#062856" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="#fff">
+    <path d="M35 68 166 111Q214 126 274 97L348 66Q386 52 418 75L684 263Q707 282 694 311Q681 338 645 328L601 311Q618 357 560 376Q547 416 497 406Q461 438 411 408L131 287 35 316" fill="#f2f8fc"/>
+    <path d="M768 62 641 109Q610 119 579 106L463 57Q425 41 390 60L259 134Q227 154 203 193Q194 228 231 236Q280 244 336 193L393 155 454 169Q544 218 602 257Q645 272 669 265L687 298 775 269" />
+    <path d="M603 312 493 259M560 375 454 320M497 406 425 366"/>
+    <path d="M128 287 189 142M687 297 624 149"/>
+    <g transform="rotate(30 280 340)">
+      <rect x="151" y="309" width="66" height="82" rx="33"/>
+      <rect x="217" y="291" width="68" height="100" rx="34"/>
+      <rect x="285" y="295" width="67" height="96" rx="33"/>
+      <rect x="352" y="308" width="64" height="83" rx="32"/>
+    </g>
+    <path d="M36 68 172 113 106 299 35 320" fill="#0069a9"/>
+    <path d="M768 62 627 114 697 297 775 269" fill="#127341"/>
+  </g>
+</svg>

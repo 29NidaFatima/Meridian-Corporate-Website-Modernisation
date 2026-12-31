@@ -2,12 +2,14 @@
   "1": {
     "src": "/images/clients/1.webp",
     "width": 480,
-    "height": 180
+    "height": 180,
+    "widths": [160, 240, 320, 480]
   },
   "2": {
     "src": "/images/clients/2.webp",
     "width": 480,
-    "height": 68
+    "height": 68,
+    "widths": [160, 240, 320, 480]
   },
   "3": {
     "src": "/images/clients/3.svg",
@@ -17,17 +19,20 @@
   "4": {
     "src": "/images/clients/4.webp",
     "width": 480,
-    "height": 291
+    "height": 291,
+    "widths": [160, 240, 320, 480]
   },
   "5": {
     "src": "/images/clients/5.webp",
     "width": 480,
-    "height": 273
+    "height": 273,
+    "widths": [160, 240, 320, 480]
   },
   "6": {
     "src": "/images/clients/6.webp",
     "width": 480,
-    "height": 174
+    "height": 174,
+    "widths": [160, 240, 320, 480]
   },
   "7": {
     "src": "/images/clients/7.svg",
@@ -37,61 +42,73 @@
   "8": {
     "src": "/images/clients/8.webp",
     "width": 480,
-    "height": 144
+    "height": 144,
+    "widths": [160, 240, 320, 480]
   },
   "9": {
     "src": "/images/clients/9.webp",
     "width": 480,
-    "height": 348
+    "height": 348,
+    "widths": [160, 240, 320, 480]
   },
   "10": {
     "src": "/images/clients/10.webp",
     "width": 314,
-    "height": 360
+    "height": 360,
+    "widths": [160, 240, 314]
   },
   "11": {
     "src": "/images/clients/11.webp",
     "width": 480,
-    "height": 259
+    "height": 259,
+    "widths": [160, 240, 320, 480]
   },
   "12": {
     "src": "/images/clients/12.webp",
     "width": 480,
-    "height": 266
+    "height": 266,
+    "widths": [160, 240, 320, 480]
   },
   "13": {
     "src": "/images/clients/13.webp",
     "width": 480,
-    "height": 169
+    "height": 169,
+    "widths": [160, 240, 320, 480]
   },
   "14": {
     "src": "/images/clients/14.webp",
     "width": 386,
-    "height": 360
+    "height": 360,
+    "widths": [160, 240, 320, 386]
   },
   "15": {
     "src": "/images/clients/15.webp",
     "width": 331,
-    "height": 360
+    "height": 360,
+    "widths": [160, 240, 320, 331]
   },
   "16": {
     "src": "/images/clients/16.webp",
-    "width": 360,
-    "height": 360
+    "width": 306,
+    "height": 206,
+    "widths": [160, 240, 306]
   },
   "17": {
     "src": "/images/clients/17.webp",
     "width": 360,
-    "height": 360
+    "height": 360,
+    "widths": [160, 240, 320, 360]
   },
   "18": {
     "src": "/images/clients/18.webp",
     "width": 480,
-    "height": 260
+    "height": 260,
+    "widths": [160, 240, 320, 480]
   },
   "19": {
     "src": "/images/clients/19.webp",
     "width": 480,
-    "height": 130
+    "height": 130,
+    "widths": [160, 240, 320, 480]
   }
 }

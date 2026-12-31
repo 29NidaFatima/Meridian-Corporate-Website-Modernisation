@@ -52,7 +52,7 @@ export default function Navigation() {
       <button
         ref={menu}
         aria-label="Menu"
-        className="p-2 lg:hidden"
+        className="rounded-lg bg-emerald-50 p-2.5 text-brand lg:hidden"
         aria-expanded={open}
         aria-controls="links"
         onClick={() => (open ? close() : setOpen(true))}
@@ -61,7 +61,7 @@ export default function Navigation() {
       </button>
       <ul
         id="links"
-        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[70dvh] overflow-auto bg-white shadow-lg lg:static lg:flex lg:overflow-visible lg:shadow-none`}
+        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[65dvh] overflow-auto rounded-b-xl bg-white p-3 shadow-lg lg:static lg:flex lg:gap-1 lg:overflow-visible lg:p-0 lg:shadow-none`}
       >
         {pages.map(({ href, label }) => (
           <li
@@ -77,7 +77,7 @@ export default function Navigation() {
             }}
           >
             <div
-              className={`flex items-center lg:rounded-lg ${isActive(path, href) ? "bg-brand text-white" : "text-navy hover:bg-green-50"}`}
+              className={`flex items-center rounded-lg ${isActive(path, href) ? "bg-emerald-50 text-brand" : "text-navy hover:bg-green-50"}`}
             >
               <a
                 className="grow px-3 py-3"
@@ -97,7 +97,7 @@ export default function Navigation() {
                   aria-label="Product categories"
                   aria-expanded={expanded}
                   aria-controls="categories"
-                  className="p-3"
+                  className="rounded-lg p-3 hover:bg-emerald-100 aria-expanded:bg-emerald-100 aria-expanded:[&>svg]:rotate-180"
                   onClick={() => setExpanded(!expanded)}
                 >
                   <ChevronDown size={17} />
@@ -108,7 +108,7 @@ export default function Navigation() {
               <ul
                 id="categories"
                 hidden={!expanded}
-                className="bg-white pl-4 shadow-xl lg:absolute lg:w-80 lg:rounded-lg lg:border lg:border-slate-100 lg:p-2"
+                className="dropdown-panel pl-4 lg:absolute lg:w-80 lg:pl-2"
               >
                 {products.map((item) => (
                   <li key={item.href}>
@@ -116,7 +116,7 @@ export default function Navigation() {
                       href={item.href}
                       onClick={close}
                       aria-current={path === item.href ? "page" : undefined}
-                      className="block border-b border-gray-100 p-3 hover:bg-green-50"
+                      className="dropdown-item"
                     >
                       {item.label}
                     </a>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 800" font-family="Arial, sans-serif">
+  <title>Water tank cleaning: sediment before cleaning and clear water after cleaning</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f0f8ff"/><stop offset="1" stop-color="#def5ee"/></linearGradient>
+    <g id="tank" stroke="#143e62" stroke-width="9" stroke-linejoin="round">
+      <path fill="#fff" d="M-141 0Q-141-40 0-40T141 0V283Q141 325 0 325T-141 283Z"/>
+      <ellipse rx="141" ry="40" fill="#cee3ef"/>
+      <ellipse rx="65" ry="16" fill="#fff"/>
+      <path d="M-140 68Q0 111 140 68M-140 252Q0 294 140 252" fill="none" opacity=".4"/>
+    </g>
+    <path id="water" d="M-125 124Q-69 100 0 124T125 124V280Q125 310 0 310T-125 280Z"/>
+    <path id="spark" d="M0-40Q5-5 40 0Q5 5 0 40Q-5 5-40 0Q-5-5 0-40" fill="white"/>
+  </defs>
+  <rect width="920" height="800" fill="url(#bg)"/>
+  <g fill="#062856" font-weight="bold" text-anchor="middle">
+    <text x="460" y="108" font-size="60">Water tank cleaning</text>
+    <path stroke="#127341" stroke-width="9" stroke-linecap="round" d="M404 152H516"/>
+    <text x="238" y="689" font-size="46">Before</text>
+    <text x="682" y="689" font-size="46">After</text>
+  </g>
+  <g transform="translate(238 266)">
+    <use href="#tank"/><use href="#water" fill="#9fbdc1"/>
+    <path d="M-125 233Q-74 208 0 241T125 226V280Q125 310 0 310T-125 280Z" fill="#946435"/>
+    <g fill="#70461f"><circle cx="-73" cy="167" r="10"/><circle cx="20" cy="209" r="9"/><circle cx="78" cy="182" r="13"/><circle cx="-22" cy="148" r="6"/><circle cx="-34" cy="189" r="6"/></g>
+  </g>
+  <path d="M424 407H496M467 378 496 407 467 436" stroke="#127341" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(682 266)">
+    <use href="#tank"/><use href="#water" fill="#007daf"/>
+    <use href="#spark" x="-48" y="179"/><use href="#spark" x="58" y="238"/>
+    <circle cx="62" cy="161" r="11" fill="#aaf1fc"/><circle cx="-68" cy="259" r="8" fill="#aaf1fc"/>
+  </g>
+</svg>

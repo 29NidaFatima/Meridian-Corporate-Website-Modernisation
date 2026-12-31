@@ -49,9 +49,9 @@ export default function Logistics() {
                 name={src as ImageName}
                 width={width}
                 height={height}
-                sizes="(min-width: 768px) 448px, 93vw"
+                sizes="(min-width: 768px) min(31vw, 427px), min(93vw, 448px)"
                 alt={alt}
-                className="mx-auto rounded-xl shadow-sm"
+                className="mx-auto w-full rounded-xl shadow-sm"
               />
             }
           >

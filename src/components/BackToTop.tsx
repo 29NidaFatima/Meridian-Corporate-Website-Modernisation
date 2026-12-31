@@ -13,7 +13,7 @@ export default function BackToTop() {
     <a
       href="#top"
       aria-label="Scroll to top"
-      className="fixed bottom-4 right-3 rounded bg-brand p-2 text-white shadow"
+      className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 rounded-full bg-navy p-2 text-white shadow hover:bg-brand"
     >
       <ChevronUp />
     </a>

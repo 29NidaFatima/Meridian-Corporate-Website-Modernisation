@@ -15,6 +15,7 @@ export default function Cleaning() {
           media={
             <Gallery
               label="Water tank cleaning"
+              controlsBelow
               slides={[
                 {
                   image: "watery",
@@ -22,7 +23,7 @@ export default function Cleaning() {
                 },
                 {
                   image: "cleaningl-ezgif",
-                  alt: "Water tank cleaning illustration",
+                  alt: "Sediment in a water tank before cleaning and clear water after cleaning",
                 },
               ]}
             />

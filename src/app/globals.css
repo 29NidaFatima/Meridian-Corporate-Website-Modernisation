@@ -7,6 +7,8 @@
 @layer base {
   html {
     scroll-padding-top: 11rem;
+    scroll-padding-bottom: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     font-family:
@@ -17,6 +19,7 @@
   }
   h1,
   h2 {
+    text-wrap: balance;
     font-weight: 700;
     color: var(--color-navy);
     font-size: clamp(1.45rem, 2vw, 1.85rem);
@@ -36,6 +39,11 @@
   }
   p + p {
     margin-top: 1rem;
+  }
+  main section p {
+    max-width: 75ch;
+    font-size: clamp(1rem, 1.15vw, 1.075rem);
+    text-wrap: pretty;
   }
   button,
   summary {
@@ -90,42 +98,61 @@
   width: min(93%, 80rem);
   margin-inline: auto;
 }
+@layer components {
+  .dropdown-panel {
+    @apply rounded-xl border border-slate-100 bg-white p-2 shadow-xl;
+  }
+  .dropdown-item {
+    @apply block rounded-lg p-3 font-semibold text-navy hover:bg-green-50;
+  }
+  .dropdown-item[aria-current="page"],
+  .dropdown-item[aria-pressed="true"] {
+    @apply bg-emerald-50 text-brand;
+  }
+}
 .product-item {
   padding-left: 25px;
-  background: url("/images/flask.png") no-repeat 4px 4px / 15px 18px;
+  background: url("/images/flask.png") no-repeat 4px center / 15px 18px;
 }
-.hero {
-  position: relative;
-  max-width: 1920px;
-  margin-inline: auto;
-  border-bottom: 1px solid #e4eaf0;
-  color: var(--color-navy);
-  text-align: center;
+.home-sections > section {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: clamp(2rem, 4vw, 4rem);
 }
-.hero p {
-  position: absolute;
-  top: 7%;
-  width: 56%;
-  font-size: min(1.25vw, 24px);
-  font-weight: 600;
-  line-height: 1.28;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+.home-sections > section:nth-child(even) {
+  background: #f8fafc;
+  padding: clamp(1rem, 3vw, 3rem);
+  border-radius: 1rem;
 }
-.hero strong {
-  display: block;
-  color: var(--color-brand);
-  font-size: 1.62em;
-  letter-spacing: -0.025em;
+.chat-link {
+  @apply inline-flex min-h-11 items-center justify-center rounded-full bg-brand text-white shadow-lg hover:bg-navy md:w-11;
 }
-@media (max-width: 700px) {
-  .hero p {
-    position: static;
-    width: auto;
-    font-size: 3.1vw;
-    padding: 1.3rem 0.5rem 0;
+@media (prefers-reduced-motion: no-preference) {
+  nav ul:not([hidden]) {
+    animation: appear 0.2s ease-out;
   }
-  .hero strong {
-    font-size: 1.45em;
+  .home-sections section,
+  .product-item {
+    transition: background-color 180ms;
+  }
+  .product-item:hover {
+    background-color: #f8fafc;
+  }
+}
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+  .home-sections > section > div:first-child {
+    order: 1;
+  }
+  .mobile-actions {
+    @apply fixed inset-x-0 bottom-0 z-20 grid grid-cols-[1fr_2fr] gap-2 border-t border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-navy shadow-lg;
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+  .mobile-actions a {
+    @apply flex min-h-11 items-center justify-center gap-1 rounded-lg bg-slate-50 px-2 py-1 text-center;
+  }
+  .mobile-actions .chat-link {
+    @apply bg-emerald-50 text-brand shadow-none;
   }
 }

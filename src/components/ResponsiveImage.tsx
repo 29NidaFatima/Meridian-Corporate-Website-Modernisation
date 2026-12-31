@@ -11,6 +11,7 @@ export default function ResponsiveImage({
   alt,
   sizes = "100vw",
   priority = false,
+  preload = false,
   fill = false,
   className = "",
   pictureClassName,
@@ -21,6 +22,7 @@ export default function ResponsiveImage({
   alt: string;
   sizes?: string;
   priority?: boolean;
+  preload?: boolean;
   fill?: boolean;
   className?: string;
   pictureClassName?: string;
@@ -42,6 +44,19 @@ export default function ResponsiveImage({
     .join(" ");
   return (
     <picture className={pictureClassName ?? (fill ? "contents" : "block")}>
+      {preload && (
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          imageSrcSet={avif}
+          imageSizes={sizes}
+          fetchPriority="high"
+        />
+      )}
+      {["values2", "drt-ezgif", "cleaningl-ezgif", "welcome"].includes(
+        name,
+      ) && <source type="image/svg+xml" srcSet={`/images/${name}.svg`} />}
       <source type="image/avif" srcSet={avif} sizes={sizes} />
       <source type="image/webp" srcSet={webp} sizes={sizes} />
       <img

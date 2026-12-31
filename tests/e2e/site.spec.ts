@@ -27,6 +27,10 @@ for (const path of routes) {
     await expect(page.locator("h1")).toHaveCount(1);
     // The owner's personal name is retained in the management list.
     const content = await page.locator("body").innerText();
+    await expect(page.locator("dialog, form")).toHaveCount(0);
+    await expect(
+      page.locator("button, a").filter({ hasText: /quote|enquire/i }),
+    ).toHaveCount(0);
     expect(content.replace("Seham Yousaf Munshi", "")).not.toMatch(
       /seham|munshi|pending approval|await confirmation/i,
     );
@@ -70,12 +74,58 @@ for (const path of routes) {
     expect(errors).toEqual([]);
   });
 }
+test("cleaning slides share the same controls and counter", async ({
+  page,
+}) => {
+  await page.goto("/cleaning-and-disinfection-services/");
+  const gallery = page.getByRole("group", { name: "Water tank cleaning" });
+  await expect(gallery.getByText("1 / 2")).toBeVisible();
+  await expect(gallery.getByRole("link")).toHaveCount(0);
+  await gallery.getByRole("button", { name: "Next image" }).click();
+  await expect(gallery.getByText("2 / 2")).toBeVisible();
+  await expect(gallery.getByRole("link")).toHaveCount(0);
+});
+test("find a product and narrow results without enquiry buttons", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Find products" }).click();
+  const search = page.getByRole("searchbox");
+  await search.fill(" caustic SODA ");
+  await expect(page.getByText("Original order")).toHaveCount(0);
+  const industry = page.getByRole("button", { name: /^Industry:/ });
+  await industry.click();
+  await page
+    .getByRole("button", { name: "Water Treatment Chemicals", exact: true })
+    .click();
+  await expect(page.locator("details")).toHaveCount(1);
+  await expect(industry).toHaveAttribute("aria-expanded", "false");
+  await industry.press("ArrowDown");
+  await expect(
+    page.getByRole("button", {
+      name: "Water Treatment Chemicals",
+      exact: true,
+    }),
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(industry).toBeFocused();
+  await expect(page.locator(".product-item").first()).toContainText(
+    /Caustic Soda/i,
+  );
+  await expect(page.locator(".product-item button")).toHaveCount(0);
+  await expect(page.locator(".mobile-actions a")).toHaveCount(2);
+  await search.fill("missing product xyz");
+  await expect(page.getByText(/No matches/)).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.locator(".product-item")).toHaveCount(650);
+});
 test("mobile disclosure, product list, back and contact", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await page.getByRole("button", { name: "Menu" }).click();
   await page.getByRole("button", { name: "Product categories" }).click();
-  await page.getByRole("link", { name: "Product List" }).click();
+  await page.locator("nav").getByRole("link", { name: "Product List" }).click();
   await expect(page).toHaveURL(/product-list\/$/);
   const groups = page.locator("details");
   await expect(groups).toHaveCount(7);
@@ -104,7 +154,9 @@ test("keyboard navigation and image controls", async ({
       ? "Alt+Tab"
       : "Tab",
   );
-  await expect(page.getByRole("link", { name: "Bulk Chemical" })).toBeFocused();
+  await expect(
+    page.locator("nav").getByRole("link", { name: "Bulk Chemical" }),
+  ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
   await page.getByRole("button", { name: "Next image" }).click();

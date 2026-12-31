@@ -5,7 +5,7 @@ import ResponsiveImage from "@/components/ResponsiveImage";
 import BackToTop from "@/components/BackToTop";
 import { pages } from "@/data/navigation";
 import "./globals.css";
-import { ContactDetails } from "@/components/Contact";
+import { ContactDetails, ContactActions } from "@/components/Contact";
 import company from "@/data/company.json";
 const name = "Apex Meridian Co. Ltd";
 export const metadata: Metadata = {
@@ -37,10 +37,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <header className="sticky top-0 z-20 bg-white shadow-sm">
           <div className="bg-navy text-white">
-            <div className="wrap flex items-center justify-end gap-2 py-1.5 text-sm md:justify-between">
+            <div className="wrap flex items-center justify-between gap-2 py-1.5 text-sm">
               <ContactDetails compact />
+              <a href="/product-list/" className="font-semibold md:hidden">
+                Catalogue
+              </a>
               <a
-                className="shrink-0 rounded-md bg-brand px-4 py-1.5 font-semibold hover:bg-white hover:text-brand"
+                className="shrink-0 py-1.5 font-semibold hover:text-emerald-200"
                 href="#contact"
               >
                 Contact Us
@@ -63,8 +66,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main id="content" tabIndex={-1}>
           {children}
         </main>
-        <footer className="mt-16 border-t border-slate-200 bg-slate-50 text-sm">
-          <div className="wrap grid gap-9 py-12 md:grid-cols-[1.3fr_0.8fr_1fr]">
+        <footer className="mt-16 border-t-4 border-brand bg-slate-50 text-sm">
+          <div className="wrap grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-[1.2fr_0.75fr_1fr]">
             <div>
               <Logo />
               <p className="mt-4 font-semibold text-navy">
@@ -73,7 +76,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <p>{company.accreditation}</p>
             </div>
             <div>
-              <h2>Quick Link</h2>
+              <h2>Quick Links</h2>
               {pages.map((p) => (
                 <a key={p.href} className="block py-1" href={p.href}>
                   {p.label.replace(
@@ -86,8 +89,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 Contact Us
               </a>
             </div>
-            <section id="contact" tabIndex={-1}>
-              <h2>Address</h2>
+            <section
+              id="contact"
+              tabIndex={-1}
+              className="self-start rounded-xl border border-emerald-100 bg-white p-5 shadow-sm md:col-span-2 lg:col-span-1"
+            >
+              <h2>Contact Us</h2>
               <ContactDetails />
             </section>
           </div>
@@ -96,6 +103,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </footer>
         <BackToTop />
+        <ContactActions />
       </body>
     </html>
   );

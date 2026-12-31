@@ -23,43 +23,39 @@ const clients: Record<number, string> = {
 };
 const logos = clientLogos as Record<
   number,
-  { src: string; width: number; height: number }
+  { src: string; width: number; height: number; widths?: number[] }
 >;
-function Mark({ id }: { id: number }) {
+function Mark({ id, compact = false }: { id: number; compact?: boolean }) {
   const logo = logos[id];
-  const isRaster = logo.src.endsWith(".webp");
-  const base = logo.src.slice(0, -5);
-  const hasSmall = isRaster && logo.width > 320;
-  const avif = hasSmall
-    ? `${base}-320.avif 320w, ${base}.avif ${logo.width}w`
-    : `${base}.avif ${logo.width}w`;
-  const webp = hasSmall
-    ? `${base}-320.webp 320w, ${logo.src} ${logo.width}w`
-    : `${logo.src} ${logo.width}w`;
+  const base = logo.src.replace(/\.webp$/, "");
+  const srcSet = (format: string) =>
+    logo.widths
+      ?.map((w) => `${base}${w === logo.width ? "" : `-${w}`}.${format} ${w}w`)
+      .join(", ");
+  const sizes = compact
+    ? "auto, (min-width: 1024px) 160px, (min-width: 640px) 144px, 112px"
+    : "auto, (min-width: 768px) min(23.25vw - 38px, 260px), min(46.5vw - 34px, 260px)";
   return (
-    <div className="grid h-28 place-items-center rounded-lg border border-slate-200 bg-white p-2">
+    <div
+      className={`grid place-items-center rounded-xl border border-slate-200 bg-white ${compact ? "h-28 p-2.5" : "h-32 px-3 py-4"}`}
+    >
       <picture className="contents">
-        {isRaster && (
-          <source
-            type="image/avif"
-            srcSet={avif}
-            sizes="(min-width: 1024px) 220px, (min-width: 768px) 260px, 150px"
-          />
+        {logo.widths && (
+          <source type="image/avif" srcSet={srcSet("avif")} sizes={sizes} />
         )}
         <img
           src={logo.src}
-          srcSet={isRaster ? webp : undefined}
-          sizes={
-            isRaster
-              ? "(min-width: 1024px) 220px, (min-width: 768px) 260px, 150px"
-              : undefined
-          }
+          srcSet={srcSet("webp")}
+          sizes={logo.widths ? sizes : undefined}
           width={logo.width}
           height={logo.height}
           alt={clients[id]}
           loading="lazy"
           decoding="async"
-          className="max-h-24 w-auto max-w-full object-contain"
+          className="h-auto w-full max-w-[260px] object-contain"
+          style={{
+            maxWidth: `min(100%, ${Math.min(260, Math.round(((compact ? 88 : 94) * logo.width) / logo.height))}px)`,
+          }}
         />
       </picture>
     </div>
@@ -86,7 +82,7 @@ export function ClientStrip() {
     <Scroller>
       {[1, 2, 3, 4, 5, 6, 7, 8].map((id) => (
         <li className="w-36 shrink-0 px-1.5 sm:w-44 lg:w-48" key={id}>
-          <Mark id={id} />
+          <Mark id={id} compact />
         </li>
       ))}
     </Scroller>

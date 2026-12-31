@@ -29,16 +29,17 @@ it("ships every client mark with valid dimensions and alt-ready format", () => {
       logo.src,
     ).toBe(true);
     if (logo.src.endsWith(".webp")) {
+      if (!("widths" in logo)) throw new Error(`Missing widths for ${id}`);
+      expect(logo.widths).toContain(logo.width);
+      for (const width of logo.widths.filter((w) => w < logo.width)) {
+        for (const format of ["avif", "webp"]) {
+          const path = logo.src.replace(/\.webp$/, `-${width}.${format}`);
+          expect(existsSync(`public${path}`), path).toBe(true);
+        }
+      }
       expect(existsSync(`public${logo.src.replace(/\.webp$/, ".avif")}`)).toBe(
         true,
       );
-      if (logo.width > 320) {
-        for (const size of ["avif", "webp"]) {
-          expect(
-            existsSync(`public${logo.src.replace(/\.webp$/, `-320.${size}`)}`),
-          ).toBe(true);
-        }
-      }
     }
   }
 });

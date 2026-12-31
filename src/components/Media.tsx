@@ -1,17 +1,40 @@
 import ResponsiveImage, { type ImageName } from "./ResponsiveImage";
-export function Banner({ image, alt }: { image: string; alt: string }) {
+export function Banner({
+  image,
+  alt,
+  children,
+}: {
+  image: ImageName;
+  alt: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <picture className="relative block aspect-[24/7]">
+    <div
+      className={`relative mx-auto w-full max-w-[1536px] ${
+        image === "inner-bg" || image === "inner-bg2"
+          ? "aspect-[2560/807]"
+          : "aspect-[2.6] sm:aspect-[3.8]"
+      }`}
+    >
       <ResponsiveImage
-        name={image as ImageName}
+        name={image}
         alt={alt}
         fill
         priority
-        sizes="100vw"
-        pictureClassName="contents"
-        className="object-cover"
+        preload
+        sizes={
+          image === "product-and-services" || image === "references-banner1"
+            ? "(min-width: 1536px) 1850px, (min-width: 640px) 121vw, 176vw"
+            : "min(100vw, 1536px)"
+        }
+        className={
+          image === "slider1"
+            ? "object-cover object-[center_60%]"
+            : "object-cover"
+        }
       />
-    </picture>
+      {children}
+    </div>
   );
 }
 export function Row({

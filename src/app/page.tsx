@@ -1,4 +1,6 @@
 import Gallery from "@/components/Gallery";
+import { ArrowRight } from "lucide-react";
+import ProductLinks from "@/components/ProductLinks";
 import { Row } from "@/components/Media";
 import ResponsiveImage, { type ImageName } from "@/components/ResponsiveImage";
 import { ClientStrip } from "@/components/Clients";
@@ -12,22 +14,35 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-      <div className="hero">
-        <p>
-          Setting a new standard for
-          <strong>Chemical Sales &amp; Distribution</strong>
-        </p>
+      <div className="hero mx-auto grid w-[93%] max-w-7xl items-center md:grid-cols-[44%_56%]">
+        <div className="pt-8 pb-3 md:py-12">
+          <p className="text-xs font-bold tracking-widest text-brand uppercase sm:text-sm">
+            Setting a new standard for
+          </p>
+          <h1 className="mt-3 mb-6 text-[clamp(2rem,4.4vw,4rem)] leading-[1.08] tracking-tight after:hidden">
+            Chemical Sales{" "}
+            <span className="block text-brand">&amp; Distribution</span>
+          </h1>
+          <a
+            className="inline-flex items-center gap-3 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-navy"
+            href="/product-list/"
+          >
+            Find products <ArrowRight size={17} aria-hidden />
+          </a>
+        </div>
         <ResponsiveImage
           name="slider1a"
           alt="Chemical tanker, processing plant and laboratory glassware"
-          width={1920}
-          height={699}
           priority
-          sizes="100vw"
+          sizes="(min-width: 1377px) 717px, (min-width: 768px) 52.1vw, 93vw"
+          preload
           className="w-full"
         />
       </div>
-      <div className="wrap">
+      <div className="bg-slate-50 py-6">
+        <ProductLinks />
+      </div>
+      <div className="wrap home-sections">
         <Row
           media={
             <Gallery
@@ -42,7 +57,7 @@ export default function Home() {
             />
           }
         >
-          <h1>About Us</h1>
+          <h2>About Us</h2>
           {company.introduction.map((text) => (
             <p key={text}>{text}</p>
           ))}
@@ -50,7 +65,7 @@ export default function Home() {
           <p className="font-semibold text-navy">
             Our Core management team includes the following members:
           </p>
-          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+          <dl className="mt-3 grid gap-4 rounded-xl bg-slate-50 p-5 sm:grid-cols-2">
             {company.management.map(([person, role]) => (
               <div key={person} className="border-l-2 border-brand pl-3">
                 <dt className="font-semibold text-navy">{person}</dt>
@@ -64,13 +79,12 @@ export default function Home() {
             key={title}
             reverse={i % 2 === 0}
             media={
-              <div className="relative mx-auto aspect-[1.55] max-w-xs">
+              <div className="mx-auto max-w-sm">
                 <ResponsiveImage
                   name={image as ImageName}
                   alt=""
-                  fill
-                  sizes="(min-width: 768px) 320px, 80vw"
-                  className="rounded-xl object-contain"
+                  sizes="(min-width: 1240px) 384px, (min-width: 768px) 31vw, min(93vw, 384px)"
+                  className="w-full rounded-xl shadow-sm"
                 />
               </div>
             }
