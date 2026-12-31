@@ -30,15 +30,30 @@ export default function Cleaning() {
           }
         >
           <h1>Cleaning And Disinfection Services</h1>
-          {copy.slice(0, 6).map((text) => (
-            <p className="whitespace-pre-line" key={text}>
-              {text}
-            </p>
-          ))}
+          <p>{copy.introduction}</p>
+          <h2 className="mt-6 mb-3 text-xl after:hidden">
+            Signs Your Water Tank Needs Cleaning
+          </h2>
+          <ul className="list-disc space-y-1 pl-5 marker:text-brand">
+            {copy.signs.map((sign) => (
+              <li key={sign}>{sign}</li>
+            ))}
+          </ul>
+          <p className="mt-5 rounded-r-lg border-l-4 border-brand bg-emerald-50 px-4 py-3 text-navy">
+            {copy.advice}
+          </p>
         </Row>
-        {copy.slice(6).map((text) => (
-          <p key={text}>{text}</p>
-        ))}
+        <div className="grid gap-5 md:grid-cols-2">
+          {copy.tanks.map(({ title, description }) => (
+            <section
+              key={title}
+              className="rounded-xl border border-slate-200 bg-slate-50 p-5 shadow-sm sm:p-7"
+            >
+              <h2 className="text-xl">{title}</h2>
+              <p>{description}</p>
+            </section>
+          ))}
+        </div>
       </div>
     </>
   );
