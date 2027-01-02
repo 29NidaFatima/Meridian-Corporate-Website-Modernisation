@@ -10,9 +10,8 @@ export const metadata = {
 export default function ProductList() {
   return (
     <>
-      <Banner image="slider1" alt="Laboratory glassware" />
-      <div className="wrap my-8">
-        <h1>Product List</h1>
+      <Banner image="slider1" alt="Laboratory glassware" title="Product List" />
+      <div className="wrap my-8 max-w-[69rem]">
         <Catalogue />
       </div>
     </>

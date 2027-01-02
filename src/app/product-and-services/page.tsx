@@ -11,11 +11,12 @@ export default function Overview() {
   return (
     <>
       <Banner
-        image="product-and-services"
-        alt="Industrial chemical containers"
+        label="Apex Meridian Co. Ltd"
+        title="Product & Services"
+        image="logistics-warehouse"
+        alt="Industrial chemical containers stored on warehouse shelving"
       />
-      <div className="bg-slate-50 py-6">
-        <h1 className="wrap">Product & Services</h1>
+      <div className="pt-8">
         <ProductLinks overview />
       </div>
       <div className="wrap">
@@ -23,10 +24,17 @@ export default function Overview() {
           media={
             <Gallery
               label="Product packaging"
+              packaging
               controlsBelow
               slides={[
-                { image: "product1a", alt: "Bulk containers and drums" },
-                { image: "product-2A", alt: "Containers in a warehouse" },
+                {
+                  image: "bulk-chemical-containers",
+                  alt: "Bulk containers and drums",
+                },
+                {
+                  image: "warehouse-chemical-drums",
+                  alt: "Chemical drums and bulk containers on warehouse pallets",
+                },
               ]}
             />
           }

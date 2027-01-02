@@ -1,6 +1,6 @@
 "use client";
-import { Pause, Play } from "lucide-react";
 import {
+  createContext,
   useEffect,
   useRef,
   useState,
@@ -8,6 +8,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+export const CarouselCopy = createContext(false);
 export default function Scroller({ children }: { children: ReactNode }) {
   const viewport = useRef<HTMLDivElement>(null);
   const position = useRef(0);
@@ -61,7 +62,7 @@ export default function Scroller({ children }: { children: ReactNode }) {
           if (Math.abs(row.scrollLeft - lastApplied.current) > 0.5) {
             position.current = row.scrollLeft;
           }
-          let next = position.current + elapsed * 0.04;
+          let next = position.current + elapsed * 0.08;
           if (next >= half) next %= half;
           position.current = next;
           if (Math.abs(row.scrollLeft - next) > 0.01) {
@@ -86,12 +87,6 @@ export default function Scroller({ children }: { children: ReactNode }) {
     }
   }
 
-  const label = reducedMotion
-    ? "Automatic carousel paused for reduced motion"
-    : userPaused
-      ? "Play client carousel"
-      : "Pause client carousel";
-
   return (
     <div
       className="relative"
@@ -104,6 +99,17 @@ export default function Scroller({ children }: { children: ReactNode }) {
         ref={viewport}
         role="region"
         aria-label="Client logo carousel"
+        aria-describedby="carousel-help"
+        onKeyDown={(event) => {
+          if (
+            event.key !== " " ||
+            event.target !== event.currentTarget ||
+            reducedMotion
+          )
+            return;
+          event.preventDefault();
+          if (!event.repeat) setUserPaused((paused) => !paused);
+        }}
         tabIndex={0}
         className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
@@ -111,24 +117,24 @@ export default function Scroller({ children }: { children: ReactNode }) {
           {children}
         </ul>
         <ul aria-hidden="true" className="flex shrink-0">
-          {children}
+          <CarouselCopy.Provider value={true}>{children}</CarouselCopy.Provider>
         </ul>
       </div>
-      <button
-        type="button"
-        aria-label={label}
-        aria-pressed={reducedMotion ? undefined : userPaused}
-        disabled={reducedMotion}
-        className="sr-only focus:not-sr-only focus:absolute focus:left-1/2 focus:top-full focus:z-10 focus:mt-2 focus:inline-flex focus:-translate-x-1/2 focus:items-center focus:gap-1 focus:rounded-full focus:border focus:border-slate-200 focus:bg-white focus:px-3 focus:py-1 focus:text-xs focus:font-medium focus:text-navy focus:hover:border-brand focus:hover:text-brand focus:disabled:cursor-not-allowed focus:disabled:opacity-60 motion-safe:transition-colors"
-        onClick={() => setUserPaused((paused) => !paused)}
-      >
-        {userPaused || reducedMotion ? (
-          <Play aria-hidden size={14} />
-        ) : (
-          <Pause aria-hidden size={14} />
-        )}
-        {reducedMotion ? "Reduced motion" : userPaused ? "Play" : "Pause"}
-      </button>
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <span id="carousel-help" className="sr-only" aria-live="polite">
+          {reducedMotion
+            ? "Automatic scrolling is disabled for reduced motion."
+            : userPaused
+              ? "Paused. Press Space to resume after leaving the carousel."
+              : "Press Space to keep scrolling paused after leaving the carousel."}
+        </span>
+        <a
+          className="inline-flex min-h-11 items-center rounded-full border border-brand px-4 text-sm font-semibold text-brand hover:bg-navy hover:text-white"
+          href="/references/"
+        >
+          View all references →
+        </a>
+      </div>
     </div>
   );
 }

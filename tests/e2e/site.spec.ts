@@ -27,7 +27,7 @@ for (const path of routes) {
     await expect(page.locator("h1")).toHaveCount(1);
     // The owner's personal name is retained in the management list.
     const content = await page.locator("body").innerText();
-    await expect(page.locator("dialog, form")).toHaveCount(0);
+    await expect(page.locator("dialog[open], form")).toHaveCount(0);
     await expect(
       page.locator("button, a").filter({ hasText: /quote|enquire/i }),
     ).toHaveCount(0);
@@ -46,11 +46,6 @@ for (const path of routes) {
         await page.evaluate(() => document.documentElement.scrollWidth),
         `${path} at ${width}`,
       ).toBeLessThanOrEqual(width);
-    }
-    const pause = page.getByRole("button", { name: "Pause client carousel" });
-    if (await pause.count()) {
-      await pause.focus();
-      await page.keyboard.press("Enter");
     }
     for (const image of await page.locator("img").all()) {
       await image.evaluate((el) => {
@@ -83,6 +78,13 @@ test("cleaning slides share the same controls and counter", async ({
   await expect(gallery.getByRole("link")).toHaveCount(0);
   await gallery.getByRole("button", { name: "Next image" }).click();
   await expect(gallery.getByText("2 / 2")).toBeVisible();
+  const enlarge = gallery.getByRole("button", { name: "Enlarge diagram" });
+  await enlarge.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(enlarge).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(gallery.getByText("1 / 2")).toBeVisible();
   await expect(gallery.getByRole("link")).toHaveCount(0);
 });
 test("find a product and narrow results without enquiry buttons", async ({
@@ -137,7 +139,10 @@ test("mobile disclosure, product list, back and contact", async ({ page }) => {
   }
   await page.getByRole("link", { name: "BACK" }).click();
   await expect(page).toHaveURL(/product-and-services\/$/);
-  await page.locator("header").getByText("Contact Us").click();
+  await page
+    .locator("header")
+    .getByRole("link", { name: "Contact Us" })
+    .click();
   await expect(page.locator("#contact")).toBeInViewport();
 });
 test("keyboard navigation and image controls", async ({
@@ -176,12 +181,16 @@ test("overview links and detail return journeys", async ({ page }) => {
 test("review content, logo strip and references", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
-  await expect(page.locator("main dt")).toHaveCount(4);
+  await expect(page.locator(".leadership dt")).toHaveCount(4);
   await expect(page.locator("main")).toContainText("Gaznafer Ali Khan");
   await expect(page.locator("main")).toContainText("Sahal Gaznafer Khan");
   await expect(page.locator("main")).toContainText("specialized warehouses");
   const strip = page.getByRole("list", { name: "Our clients" });
-  await expect(strip.locator("img")).toHaveCount(8);
+  await expect(strip.locator("img")).toHaveCount(19);
+  await strip.getByRole("button", { name: "Gulfmaid" }).click();
+  await expect(page.getByRole("dialog", { name: "Gulfmaid" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   const carousel = page.getByRole("region", {
     name: "Client logo carousel",
   });
@@ -195,7 +204,11 @@ test("review content, logo strip and references", async ({ page }) => {
   );
   await expect(page.locator("a[href^='mailto:']")).toHaveCount(0);
   await page.locator('footer a[href="/references/"]').click();
-  await expect(page.locator("main li img")).toHaveCount(20);
+  await expect(page.locator("main li img")).toHaveCount(19);
+  await page.getByRole("button", { name: "NOMAC" }).press("Enter");
+  await expect(page.getByRole("dialog", { name: "NOMAC" })).toBeVisible();
+  await page.getByRole("button", { name: "Close client details" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 test("desktop dropdown, primary and footer navigation", async ({ page }) => {
   await page.goto("/");
@@ -234,11 +247,9 @@ test("client carousel loops automatically and respects pause controls", async ({
   await expect(
     page.getByRole("button", { name: /Previous clients|Next clients/ }),
   ).toHaveCount(0);
-  const pause = page.getByRole("button", { name: "Pause client carousel" });
-  const hiddenBox = await pause.boundingBox();
-  expect(hiddenBox).not.toBeNull();
-  expect(hiddenBox!.width).toBeLessThanOrEqual(2);
-  expect(hiddenBox!.height).toBeLessThanOrEqual(2);
+  await expect(
+    page.getByRole("button", { name: /Pause|Play client carousel/ }),
+  ).toHaveCount(0);
   await expect
     .poll(() => carousel.evaluate((row) => row.scrollLeft), { timeout: 5000 })
     .toBeGreaterThan(2);
@@ -264,15 +275,9 @@ test("client carousel loops automatically and respects pause controls", async ({
   await expect
     .poll(() => carousel.evaluate((row) => row.scrollLeft))
     .toBeGreaterThan(focusedAt + 2);
-  await pause.focus();
-  const visibleBox = await pause.boundingBox();
-  expect(visibleBox).not.toBeNull();
-  expect(visibleBox!.width).toBeGreaterThan(20);
-  expect(visibleBox!.height).toBeGreaterThan(16);
-  await page.keyboard.press("Enter");
-  const play = page.getByRole("button", { name: "Play client carousel" });
-  await expect(play).toHaveAttribute("aria-pressed", "true");
-  await play.evaluate((el) => (el as HTMLElement).blur());
+  await carousel.press("Space");
+  await expect(carousel).toHaveAccessibleDescription(/^Paused/);
+  await carousel.blur();
   await page.mouse.move(0, 0);
   await page.waitForTimeout(120);
   const userPausedAt = await carousel.evaluate((row) => row.scrollLeft);
@@ -280,10 +285,8 @@ test("client carousel loops automatically and respects pause controls", async ({
   expect(
     Math.abs((await carousel.evaluate((row) => row.scrollLeft)) - userPausedAt),
   ).toBeLessThan(0.5);
-  await play.focus();
-  await page.keyboard.press("Enter");
-  await expect(pause).toHaveAttribute("aria-pressed", "false");
-  await pause.evaluate((el) => (el as HTMLElement).blur());
+  await carousel.press("Space");
+  await carousel.blur();
   await page.mouse.move(0, 0);
   await expect
     .poll(() => carousel.evaluate((row) => row.scrollLeft))
@@ -296,7 +299,7 @@ test("navbar, footer and contact links have no underline on hover", async ({
   for (const path of ["/", "/product-and-services/", "/references/"]) {
     await page.goto(path);
     const links = [
-      page.locator('header a[href="#contact"]'),
+      page.locator('header a[href="#contact"]').first(),
       page.locator('header a[href^="tel:"]').first(),
       page.locator('nav a[href="/"]'),
       page.locator('footer a[href="/references/"]'),
@@ -320,7 +323,7 @@ test("navbar, footer and contact links have no underline on hover", async ({
     await footerLink.hover();
     await expect
       .poll(() => footerLink.evaluate((el) => getComputedStyle(el).color))
-      .toBe("rgb(18, 115, 65)");
+      .toBe("rgb(227, 197, 130)");
   }
 });
 test.describe("reduced motion", () => {
@@ -336,11 +339,9 @@ test.describe("reduced motion", () => {
     await expect(
       page.getByRole("button", { name: /Previous clients|Next clients/ }),
     ).toHaveCount(0);
-    await expect(
-      page.getByRole("button", {
-        name: "Automatic carousel paused for reduced motion",
-      }),
-    ).toBeDisabled();
+    await expect(carousel).toHaveAccessibleDescription(
+      /disabled for reduced motion/,
+    );
     await page.waitForTimeout(450);
     expect(await carousel.evaluate((row) => row.scrollLeft)).toBe(0);
   });
@@ -362,7 +363,7 @@ test("responsive images, lazy loading and product flask icons", async ({
     "fetchpriority",
     "high",
   );
-  const belowFoldImages = page.locator("main .wrap picture img");
+  const belowFoldImages = page.locator("main .home-sections picture img");
   expect(await belowFoldImages.count()).toBeGreaterThan(4);
   for (const image of await belowFoldImages.all()) {
     await expect(image).toHaveAttribute("loading", "lazy");
@@ -374,12 +375,12 @@ test("responsive images, lazy loading and product flask icons", async ({
   const referenceLogos = page
     .getByRole("list", { name: "Client references" })
     .locator("img");
-  await expect(referenceLogos).toHaveCount(20);
+  await expect(referenceLogos).toHaveCount(19);
   const logoSources = await referenceLogos.evaluateAll((images) =>
     images.map((image) => image.getAttribute("src")),
   );
-  expect(logoSources).toContain("/images/clients/3.svg");
-  expect(logoSources).toContain("/images/clients/7.svg");
+  expect(logoSources).toContain("/images/clients/alupco.svg");
+  expect(logoSources).toContain("/images/clients/frieslandcampina.svg");
   for (const image of await referenceLogos.all()) {
     expect(await image.getAttribute("alt")).toBeTruthy();
     await expect(image).toHaveAttribute("loading", "lazy");

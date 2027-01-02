@@ -1,4 +1,44 @@
 {
+  "industrial-road-tanker": {
+    "width": 1068,
+    "height": 928,
+    "widths": [480, 768, 1068]
+  },
+  "laboratory-pipette": {
+    "width": 1068,
+    "height": 928,
+    "widths": [480, 768, 1068]
+  },
+  "chemical-overview": {
+    "width": 1673,
+    "height": 608,
+    "widths": [480, 768, 1024, 1280, 1673]
+  },
+  "logistics-plant": {
+    "width": 1152,
+    "height": 648,
+    "widths": [480, 768, 1024, 1152]
+  },
+  "logistics-tanker": {
+    "width": 1152,
+    "height": 648,
+    "widths": [480, 768, 1024, 1152]
+  },
+  "laboratory": {
+    "width": 1152,
+    "height": 648,
+    "widths": [480, 768, 1024, 1152]
+  },
+  "logistics-warehouse": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [480, 768, 1024, 1440, 1920, 2400]
+  },
+  "homepage-hero": {
+    "width": 1344,
+    "height": 756,
+    "widths": [480, 640, 960, 1344]
+  },
   "slider1a": {
     "width": 2560,
     "height": 932,
@@ -29,16 +69,6 @@
     "height": 604,
     "widths": [480, 640, 800, 960, 1280, 1600, 1920, 2560]
   },
-  "lg-2": {
-    "width": 2560,
-    "height": 667,
-    "widths": [480, 640, 800, 960, 1280, 1600, 1920, 2560]
-  },
-  "lg-1a-ezgi": {
-    "width": 2560,
-    "height": 665,
-    "widths": [480, 640, 800, 960, 1280, 1600, 1920, 2560]
-  },
   "Our-Mission-1024x683": {
     "width": 1200,
     "height": 800,
@@ -54,20 +84,20 @@
     "height": 782,
     "widths": [320, 480, 640, 800, 900]
   },
-  "product1a": {
-    "width": 1030,
-    "height": 854,
-    "widths": [320, 480, 640, 800, 960, 1030]
+  "bulk-chemical-containers": {
+    "width": 1119,
+    "height": 928,
+    "widths": [480, 768, 960, 1119]
   },
-  "product-2A": {
-    "width": 1030,
-    "height": 652,
-    "widths": [320, 480, 640, 800, 960, 1030]
+  "warehouse-chemical-drums": {
+    "width": 1264,
+    "height": 800,
+    "widths": [480, 768, 1024, 1264]
   },
-  "watery": {
-    "width": 842,
-    "height": 874,
-    "widths": [320, 480, 640, 800, 842]
+  "building-plumbing-diagram": {
+    "width": 986,
+    "height": 1024,
+    "widths": [480, 768, 986]
   },
   "cleaningl-ezgif": {
     "width": 1166,
@@ -90,9 +120,9 @@
     "widths": [320, 480, 640, 700, 960, 1400]
   },
   "our-vision": {
-    "width": 1000,
-    "height": 513,
-    "widths": [320, 480, 640, 800, 1000]
+    "width": 1920,
+    "height": 800,
+    "widths": [320, 480, 640, 800, 1000, 1440, 1920]
   },
   "values2": {
     "width": 878,
@@ -113,5 +143,15 @@
     "width": 640,
     "height": 427,
     "widths": [160, 320, 480, 640]
+  },
+  "warehouse-storage-racks": {
+    "width": 1971,
+    "height": 512,
+    "widths": [480, 640, 800, 960, 1280, 1600, 1971]
+  },
+  "transport-truck-fleet": {
+    "width": 1971,
+    "height": 512,
+    "widths": [480, 640, 800, 960, 1280, 1600, 1971]
   }
 }

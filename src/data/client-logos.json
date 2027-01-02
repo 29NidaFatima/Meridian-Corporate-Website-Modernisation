@@ -1,114 +1,114 @@
 {
   "1": {
-    "src": "/images/clients/1.webp",
-    "width": 480,
-    "height": 180,
-    "widths": [160, 240, 320, 480]
+    "src": "/images/clients/nomac.webp",
+    "width": 1621,
+    "height": 608,
+    "widths": [160, 240, 320, 480, 1621]
   },
   "2": {
-    "src": "/images/clients/2.webp",
+    "src": "/images/clients/doosan.webp",
     "width": 480,
     "height": 68,
     "widths": [160, 240, 320, 480]
   },
   "3": {
-    "src": "/images/clients/3.svg",
+    "src": "/images/clients/alupco.svg",
     "width": 850,
     "height": 120
   },
   "4": {
-    "src": "/images/clients/4.webp",
-    "width": 480,
-    "height": 291,
-    "widths": [160, 240, 320, 480]
+    "src": "/images/clients/almarai.webp",
+    "width": 1266,
+    "height": 768,
+    "widths": [160, 240, 320, 480, 1266]
   },
   "5": {
-    "src": "/images/clients/5.webp",
-    "width": 480,
-    "height": 273,
-    "widths": [160, 240, 320, 480]
+    "src": "/images/clients/rainbow.webp",
+    "width": 1344,
+    "height": 764,
+    "widths": [160, 240, 320, 480, 1344]
   },
   "6": {
-    "src": "/images/clients/6.webp",
-    "width": 480,
-    "height": 174,
-    "widths": [160, 240, 320, 480]
+    "src": "/images/clients/cortina.webp",
+    "width": 1677,
+    "height": 608,
+    "widths": [160, 240, 320, 480, 1677]
   },
   "7": {
-    "src": "/images/clients/7.svg",
+    "src": "/images/clients/frieslandcampina.svg",
     "width": 256,
     "height": 136
   },
   "8": {
-    "src": "/images/clients/8.webp",
+    "src": "/images/clients/gulfmaid.webp",
     "width": 480,
     "height": 144,
     "widths": [160, 240, 320, 480]
   },
   "9": {
-    "src": "/images/clients/9.webp",
+    "src": "/images/clients/afia.webp",
     "width": 480,
     "height": 348,
     "widths": [160, 240, 320, 480]
   },
   "10": {
-    "src": "/images/clients/10.webp",
-    "width": 314,
-    "height": 360,
-    "widths": [160, 240, 314]
+    "src": "/images/clients/radwa-chicken.webp",
+    "width": 927,
+    "height": 1063,
+    "widths": [160, 240, 320, 480, 927]
   },
   "11": {
-    "src": "/images/clients/11.webp",
+    "src": "/images/clients/aloyoun-water.webp",
     "width": 480,
     "height": 259,
     "widths": [160, 240, 320, 480]
   },
   "12": {
-    "src": "/images/clients/12.webp",
-    "width": 480,
-    "height": 266,
-    "widths": [160, 240, 320, 480]
+    "src": "/images/clients/alsorayai-group.webp",
+    "width": 1328,
+    "height": 736,
+    "widths": [160, 240, 320, 480, 1328]
   },
   "13": {
-    "src": "/images/clients/13.webp",
+    "src": "/images/clients/jamjoom-pharma.webp",
     "width": 480,
     "height": 169,
     "widths": [160, 240, 320, 480]
   },
   "14": {
-    "src": "/images/clients/14.webp",
+    "src": "/images/clients/patchi.webp",
     "width": 386,
     "height": 360,
     "widths": [160, 240, 320, 386]
   },
   "15": {
-    "src": "/images/clients/15.webp",
+    "src": "/images/clients/ucic.webp",
     "width": 331,
     "height": 360,
     "widths": [160, 240, 320, 331]
   },
   "16": {
-    "src": "/images/clients/16.webp",
+    "src": "/images/clients/goody.webp",
     "width": 306,
     "height": 206,
     "widths": [160, 240, 306]
   },
   "17": {
-    "src": "/images/clients/17.webp",
+    "src": "/images/clients/sawaco.webp",
     "width": 360,
     "height": 360,
     "widths": [160, 240, 320, 360]
   },
   "18": {
-    "src": "/images/clients/18.webp",
+    "src": "/images/clients/brc.webp",
     "width": 480,
     "height": 260,
     "widths": [160, 240, 320, 480]
   },
   "19": {
-    "src": "/images/clients/19.webp",
-    "width": 480,
-    "height": 130,
-    "widths": [160, 240, 320, 480]
+    "src": "/images/clients/wesco.webp",
+    "width": 1890,
+    "height": 512,
+    "widths": [160, 240, 320, 480, 1890]
   }
 }

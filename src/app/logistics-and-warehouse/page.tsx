@@ -1,25 +1,19 @@
 import Gallery from "@/components/Gallery";
-import { Row } from "@/components/Media";
+import { Banner } from "@/components/Media";
 import ResponsiveImage, { type ImageName } from "@/components/ResponsiveImage";
 import company from "@/data/company.json";
 const photos = [
   {
-    src: "logist1",
-    width: 350,
-    height: 277,
-    alt: "Road tanker at the depot — review mockup",
+    src: "logistics-tanker",
+    alt: "Bulk delivery tanker at the loading station",
   },
   {
-    src: "logist2",
-    width: 350,
-    height: 277,
-    alt: "Supply tanker — review mockup",
+    src: "logistics-plant",
+    alt: "Technician inspecting transfer lines at a storage facility",
   },
   {
-    src: "logistics2",
-    width: 553,
-    height: 452,
-    alt: "Forklift handling a bulk container",
+    src: "logistics-warehouse",
+    alt: "Forklift handling a bulk container in a warehouse",
   },
 ];
 export const metadata = {
@@ -29,37 +23,57 @@ export const metadata = {
 export default function Logistics() {
   return (
     <>
-      <Gallery
-        wide
-        priority
-        label="Logistics and warehouse"
-        slides={[
-          { image: "lg-2", alt: "Warehouse storage racks" },
-          { image: "lg-1a-ezgi", alt: "Trucks lined up for transport" },
-        ]}
+      <Banner
+        image="transport-truck-fleet"
+        alt=""
+        title="Logistics & Warehouse"
+        label="Apex Meridian Co. Ltd"
       />
       <div className="wrap my-10">
-        <h1 className="text-center after:mx-auto">LOGISTICS &amp; WAREHOUSE</h1>
-        {photos.map(({ src, width, height, alt }, i) => (
-          <Row
-            key={src}
-            reverse={i === 1}
-            media={
+        <Gallery
+          wide
+          priority
+          label="Logistics and warehouse"
+          slides={[
+            {
+              image: "warehouse-storage-racks",
+              alt: "Warehouse storage racks",
+            },
+            {
+              image: "transport-truck-fleet",
+              alt: "Trucks lined up for transport",
+            },
+          ]}
+        />
+        <div className="my-6 grid gap-5 md:grid-cols-3">
+          {photos.map(({ src, alt }, i) => (
+            <section
+              className="overflow-hidden rounded-2xl bg-white shadow-sm"
+              key={src}
+            >
               <ResponsiveImage
                 name={src as ImageName}
-                width={width}
-                height={height}
-                sizes="(min-width: 768px) min(31vw, 427px), min(93vw, 448px)"
+                sizes="(min-width: 768px) min(30vw, 404px), 91vw"
                 alt={alt}
-                className="mx-auto w-full rounded-xl shadow-sm"
+                className="aspect-video h-auto w-full object-cover"
               />
-            }
-          >
-            <p>{company.logistics[i]}</p>
-          </Row>
-        ))}
+              <div className="p-5 lg:p-7">
+                <h2>
+                  {
+                    [
+                      "Delivery Planning",
+                      "Transport & Storage",
+                      "Stock Availability",
+                    ][i]
+                  }
+                </h2>
+                <p>{company.logistics[i]}</p>
+              </div>
+            </section>
+          ))}
+        </div>
         <p className="text-center text-sm">
-          Tanker branding shown for review only. Fleet ownership is unverified.
+          Images are illustrative. Fleet ownership is unverified.
         </p>
       </div>
     </>

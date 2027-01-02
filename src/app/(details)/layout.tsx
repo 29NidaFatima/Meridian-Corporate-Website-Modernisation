@@ -10,10 +10,10 @@ export default function DetailLayout({
       {children}
       <div className="mt-10 text-center">
         <Link
-          className="inline-block rounded-lg bg-brand px-9 py-3 font-semibold text-white hover:bg-navy"
+          className="inline-block rounded-full bg-navy px-7 py-3 font-semibold text-white hover:bg-brand"
           href={overview}
         >
-          BACK
+          ← Back to Product &amp; Services
         </Link>
       </div>
     </>

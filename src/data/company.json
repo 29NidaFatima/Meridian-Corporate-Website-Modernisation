@@ -10,7 +10,17 @@
     ["Abrar Ali Khan", "Business Development Manager"],
     ["Khizer Ali Khan", "Business Development Manager"]
   ],
-  "distribution": "Apex Meridian Co. Ltd is a Chemical Distribution company established to cater to the Chemical raw material needs of the fast-growing industrial sector in Saudi Arabia and neighboring regions. We specialize in the distribution of both liquid and solid chemicals to industries using these chemicals as raw materials in their production. The company has specialized warehouses across Saudi Arabia from which it can service its customers quickly and efficiently. Industries/sectors served include refineries, petro-chemicals, flexible foam,food industries, plastics, cables, paints, and water treatment, among various other industries.",
+  "distribution": "Apex Meridian Co. Ltd is a Chemical Distribution company established to cater to the Chemical raw material needs of the fast-growing industrial sector in Saudi Arabia and neighboring regions. We specialize in the distribution of both liquid and solid chemicals to industries using these chemicals as raw materials in their production. The company has specialized warehouses across Saudi Arabia from which it can service its customers quickly and efficiently.",
+  "industries": [
+    "Refineries",
+    "Petro-Chemicals",
+    "Flexible Foam",
+    "Food Industries",
+    "Plastics",
+    "Cables",
+    "Paints",
+    "Water Treatment"
+  ],
   "overview": [
     "Apex Meridian Co. Ltd understands what it is like to operate in today’s industrial chemical market. You need a partner who can help you solve problems and provide a service at a cost that reasonable and fair for everyone. Whether sourcing chemicals from around the globe, or providing chemical service solutions, we’re here to help you run your business.",
     "Through a unique synthesis of industry and technical expertise, Apex Meridian Co. Ltd applies the most relevant technology to each client’s business needs. Apex Meridian Co. Ltd is well on its way to establishing a solid reputation as a leader in Chemical Distribution & Supplies projects.",

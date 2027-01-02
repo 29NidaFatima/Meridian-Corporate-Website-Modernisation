@@ -3,14 +3,14 @@ import { resolveContactEmail } from "../lib/contact";
 const phones = ["504621325", "504305608", "503120526"];
 export const callHref = `tel:+966${phones[0]}`;
 export function ContactActions() {
-  const whatsapp = process.env.WHATSAPP_NUMBER?.trim() || "";
+  const whatsapp = process.env.WHATSAPP_NUMBER?.trim() || `966${phones[0]}`;
   if (whatsapp && !/^[1-9]\d{6,14}$/.test(whatsapp))
     throw new Error("WHATSAPP_NUMBER must contain international digits only");
   const label = whatsapp ? "WhatsApp" : "Share via WhatsApp";
   const message = `Apex Meridian Co. Ltd — Trading in Industrial Chemicals and Services\n${callHref.slice(4)}`;
   return (
-    <div className="mobile-actions md:fixed md:right-4 md:bottom-5 md:z-10">
-      <a className="md:hidden" href={callHref}>
+    <div className="mobile-actions">
+      <a href={callHref}>
         <Phone size={17} aria-hidden />
         Call
       </a>
@@ -26,7 +26,7 @@ export function ContactActions() {
         rel="noopener noreferrer"
       >
         <MessageCircle size={19} aria-hidden />
-        <span className="md:sr-only">{label}</span>
+        <span>{label}</span>
       </a>
     </div>
   );
@@ -41,6 +41,7 @@ export function ContactDetails({ compact = false }: { compact?: boolean }) {
           : "grid gap-3"
       }
     >
+      {compact && <span className="location">Jeddah, Saudi Arabia</span>}
       {!compact && (
         <p className="flex items-center gap-2">
           <MapPin size={17} aria-hidden />
@@ -57,10 +58,10 @@ export function ContactDetails({ compact = false }: { compact?: boolean }) {
           </>
         )}
       </span>
-      {phones.map((number) => (
+      {(compact ? phones.slice(0, 1) : phones).map((number) => (
         <a
           key={number}
-          className={`flex items-center gap-2 ${compact ? "hidden min-[1150px]:flex" : ""}`}
+          className="flex items-center gap-2"
           href={`tel:+966${number}`}
         >
           <Phone size={15} aria-hidden />

@@ -9,7 +9,11 @@ export const metadata = {
 export default function Cleaning() {
   return (
     <>
-      <Banner image="slider1" alt="Laboratory glassware" />
+      <Banner
+        image="logistics-plant"
+        alt="Technician inspecting pipework beside industrial storage tanks"
+        title="Cleaning And Disinfection Services"
+      />
       <div className="wrap">
         <Row
           media={
@@ -18,7 +22,7 @@ export default function Cleaning() {
               controlsBelow
               slides={[
                 {
-                  image: "watery",
+                  image: "building-plumbing-diagram",
                   alt: "Building water storage and plumbing diagram",
                 },
                 {
@@ -29,9 +33,8 @@ export default function Cleaning() {
             />
           }
         >
-          <h1>Cleaning And Disinfection Services</h1>
           <p>{copy.introduction}</p>
-          <h2 className="mt-6 mb-3 text-xl after:hidden">
+          <h2 className="mt-6 mb-3 after:hidden">
             Signs Your Water Tank Needs Cleaning
           </h2>
           <ul className="list-disc space-y-1 pl-5 marker:text-brand">
@@ -39,7 +42,7 @@ export default function Cleaning() {
               <li key={sign}>{sign}</li>
             ))}
           </ul>
-          <p className="mt-5 rounded-r-lg border-l-4 border-brand bg-emerald-50 px-4 py-3 text-navy">
+          <p className="mt-5 rounded-r-lg border-l-4 border-brand bg-emerald-50 px-4 py-3">
             {copy.advice}
           </p>
         </Row>
@@ -49,7 +52,7 @@ export default function Cleaning() {
               key={title}
               className="rounded-xl border border-slate-200 bg-slate-50 p-5 shadow-sm sm:p-7"
             >
-              <h2 className="text-xl">{title}</h2>
+              <h2>{title}</h2>
               <p>{description}</p>
             </section>
           ))}

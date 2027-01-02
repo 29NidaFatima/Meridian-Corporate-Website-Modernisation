@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
-import ResponsiveImage from "@/components/ResponsiveImage";
+import Image from "next/image";
 import BackToTop from "@/components/BackToTop";
 import { pages } from "@/data/navigation";
 import "./globals.css";
@@ -14,14 +14,13 @@ export const metadata: Metadata = {
 };
 function Logo({ priority = false }: { priority?: boolean }) {
   return (
-    <ResponsiveImage
-      name="apex"
-      width={450}
-      height={300}
-      sizes={priority ? "(min-width: 640px) 160px, 112px" : "128px"}
-      alt={name}
-      priority={priority}
-      className={priority ? "w-28 sm:w-40" : "w-24 sm:w-32"}
+    <Image
+      src="/images/meridian.png"
+      width={386}
+      height={424}
+      alt={priority ? "" : name}
+      loading={priority ? "eager" : "lazy"}
+      className={priority ? "w-11 sm:w-13" : "w-20"}
     />
   );
 }
@@ -35,26 +34,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         >
           Skip to content
         </a>
-        <header className="sticky top-0 z-20 bg-white shadow-sm">
+        <header className="sticky top-0 z-20 bg-[#142030] shadow-sm">
           <div className="bg-navy text-white">
             <div className="wrap flex items-center justify-between gap-2 py-1.5 text-sm">
               <ContactDetails compact />
-              <a href="/product-list/" className="font-semibold md:hidden">
-                Catalogue
-              </a>
-              <a
-                className="shrink-0 py-1.5 font-semibold hover:text-emerald-200"
-                href="#contact"
-              >
-                Contact Us
+              <a href="/product-list/" className="font-semibold md:ml-auto">
+                Product Catalogue
               </a>
             </div>
           </div>
           <div className="wrap flex items-center justify-between gap-2 py-1 font-semibold lg:text-sm xl:text-base">
-            <Link href="/" className="flex items-center gap-3 text-navy">
+            <Link href="/" className="wordmark flex items-center gap-3">
               <Logo priority />
               <span className="text-sm sm:text-lg">
-                {name}
+                Apex Meridian <small>Co. Ltd</small>
                 <span className="block text-xs text-brand sm:text-sm">
                   Trading in Industrial Chemicals and Services
                 </span>

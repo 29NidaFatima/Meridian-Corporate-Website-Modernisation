@@ -129,7 +129,7 @@ export default function Catalogue() {
 
   return (
     <>
-      <div className="grid gap-3 rounded-xl bg-slate-50 p-3 md:grid-cols-[2fr_minmax(18rem,1fr)]">
+      <div className="grid gap-3 rounded-xl bg-navy p-4 shadow-md md:grid-cols-[2fr_minmax(18rem,1fr)]">
         <div className="relative">
           <Search
             className="pointer-events-none absolute top-3.5 left-3 text-brand"
@@ -171,7 +171,7 @@ export default function Catalogue() {
         <details
           key={`${title}:${term}:${industry}`}
           open={Boolean(term || industry)}
-          className="group my-3 overflow-hidden rounded-xl border border-emerald-100 shadow-sm"
+          className="group my-3 overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm"
         >
           <summary className="flex items-center gap-3 bg-emerald-50 px-5 py-4 text-sm font-semibold tracking-wide text-navy hover:bg-emerald-100 focus-visible:outline-offset-[-4px] group-open:bg-brand group-open:text-white [&::-webkit-details-marker]:hidden">
             {title}
